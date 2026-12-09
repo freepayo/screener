@@ -47,6 +47,7 @@ jobs:
           python comparar_fuentes.py --email "$SEC_EMAIL" --resultados "$ultimo" --top 30 || true
 
       - name: Preparar datos de la web
+        if: github.event_name != 'push'
         run: python exportar_web.py
 
       - name: Guardar datos en el repositorio
