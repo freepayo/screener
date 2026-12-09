@@ -106,7 +106,8 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--acc)}
 <div class="note">Con un importe fijo, cada acción nueva que guardes con el + se compra por esa cantidad (por ejemplo 0,74 acciones de una que cuesta 135 $), así todas pesan lo mismo. Pon 0 para volver a 1 acción entera.</div>
 <div class="row"><span class="note">Añadir a mano:</span>
 <input type="text" id="mt" placeholder="Ticker" size="7"><input type="number" id="mp" placeholder="Precio" step="0.01" min="0" style="width:90px"><input type="date" id="mf"><input type="number" id="mn" placeholder="Acciones (vacío = importe fijo)" min="0" step="any" style="width:150px"><button class="b" id="madd">Añadir</button></div>
-<div class="row"><label class="note">Listas de días anteriores: <select id="hsel"></select></label><button class="b" id="hcargar">Crear cartera con ese día</button></div>
+<div class="note" style="margin-top:8px"><b>Candidatos de cada día</b> (el robot los guarda solo cada noche; pulsa un día para abrirlo como cartera):</div>
+<div id="harbol" style="margin:6px 0 10px"></div>
 <div class="row"><button class="b" id="lexp">Guardar copia (CSV)</button>
 <label class="note" id="ldrop" style="border:1px dashed var(--line);border-radius:8px;padding:8px 12px">Arrastra aquí una copia (.csv) o <input type="file" id="limp" accept=".csv"></label></div>
 <div class="note" id="lmsg">Las acciones se añaden con el botón + de la pestaña Candidatas. Se guardan con el precio de ese día en este navegador (no en un servidor). Guarda una copia de vez en cuando por si borras los datos del navegador.</div>
@@ -258,7 +259,7 @@ function cantFija(p){const v=importe();return v>0&&p>0?+(v/p).toFixed(6):1}
 function anadirDesde(t){const r=DATOS.find(x=>x.ticker===t);if(!r||r.precio===""||enLista(t))return;
  act().push({t,p:+r.precio,f:FECHA_DATOS||hoyISO(),n:cantFija(+r.precio),s:r.sector||""});guardarLista();pintar();pintarLista();$("lmsg").textContent=t+" guardada en «"+LISTA.activa+"» a "+f1(+r.precio,2)+" $."}
 function pintarLista(){
- const sel=$("lc");sel.innerHTML=Object.keys(LISTA.carteras).map(n=>`<option ${n===LISTA.activa?"selected":""}>${esc(n)}</option>`).join("");
+ const sel=$("lc");pintarArbol();sel.innerHTML=Object.keys(LISTA.carteras).filter(n=>!esDia(n)||n===LISTA.activa).map(n=>`<option ${n===LISTA.activa?"selected":""}>${esc(n)}</option>`).join("");
  $("lborrar").textContent=AVISO_BORRAR?"¿Seguro? Pulsa otra vez":"Borrar esta cartera";
  const L=act(),el=$("lres");
  if(!L.length){el.innerHTML='<div class="card"><h2>Esta cartera está vacía</h2><p class="note">Ve a Candidatas y pulsa el + de la derecha de cada acción que quieras seguir: se guarda aquí con el precio de ese día. También puedes añadir una compra a mano arriba.</p></div>';return}
@@ -291,16 +292,30 @@ try{const iv=localStorage.getItem("importeFijo");if(iv!==null)$("imp").value=iv}
 $("imp").onchange=()=>{try{localStorage.setItem("importeFijo",$("imp").value)}catch(e){}};
 $("igualar").onclick=()=>{const v=importe();if(!v){$("lmsg").textContent="Escribe primero un importe mayor que 0.";return}
  const L=act();if(!L.length)return;L.forEach(x=>{x.n=+(v/x.p).toFixed(6)});guardarLista();pintarLista();$("lmsg").textContent="Hecho: cada acción de «"+LISTA.activa+"» vale ahora "+f1(v,0)+" $ al precio al que la guardaste."};
-let HIST=[];
-function pintarHist(){const el=$("hsel");el.innerHTML=HIST.length?HIST.slice().reverse().map(n=>{const d=n.replace("resultados_","").replace(".csv","");return`<option value="${esc(n)}">${esc(d)}</option>`}).join(""):"<option value=''>(aún no hay días guardados)</option>"}
-$("hcargar").onclick=async()=>{const n=$("hsel").value;if(!n){$("lmsg").textContent="Todavía no hay días guardados.";return}
- const d=n.replace("resultados_","").replace(".csv",""),nom="Lista "+d;
- if(LISTA.carteras[nom]){LISTA.activa=nom;guardarLista();pintar();pintarLista();$("lmsg").textContent="Ya tenías «"+nom+"»; la he abierto.";return}
+let HIST=[],ABIERTOS=null;
+const MESES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],esDia=n=>/^Lista \d{4}-\d{2}-\d{2}$/.test(n);
+function pintarArbol(){const el=$("harbol");if(!el)return;
+ if(!HIST.length){el.innerHTML='<div class="note">(Aún no hay días guardados. Se irán sumando cada noche.)</div>';return}
+ const dias=HIST.map(n=>n.replace("resultados_","").replace(".csv","")).sort().reverse(),T={};
+ dias.forEach(d=>{const p=d.split("-");((T[p[0]]=T[p[0]]||{})[p[1]]=T[p[0]][p[1]]||[]).push(d)});
+ if(ABIERTOS===null){const y=Object.keys(T).sort().reverse()[0],m=Object.keys(T[y]).sort().reverse()[0];ABIERTOS=new Set([y,y+"-"+m])}
+ const ys=Object.keys(T).sort().reverse();let h="";
+ for(const y of ys){h+=`<details data-k="${y}" ${ABIERTOS.has(y)?"open":""}><summary><b>${y}</b></summary>`;
+  for(const m of Object.keys(T[y]).sort().reverse()){const k=y+"-"+m;h+=`<details data-k="${k}" style="margin-left:18px" ${ABIERTOS.has(k)?"open":""}><summary>${MESES[+m-1]} (${T[y][m].length})</summary><div style="margin:6px 0 8px 18px;display:flex;flex-wrap:wrap;gap:6px">`;
+   for(const d of T[y][m]){const nom="Lista "+d,tiene=!!LISTA.carteras[nom],act=LISTA.activa===nom;
+    h+=`<button class="b dia" data-d="${d}" style="${act?"outline:2px solid var(--acc,#6c6)":""}" title="${tiene?"Ya abierta: pulsa para verla":"Pulsa para crear la cartera de este día"}">${d.slice(8)}${tiene?" ●":""}</button>`}
+   h+="</div></details>"}
+  h+="</details>"}
+ el.innerHTML=h;
+ el.querySelectorAll("details").forEach(x=>x.addEventListener("toggle",()=>{x.open?ABIERTOS.add(x.dataset.k):ABIERTOS.delete(x.dataset.k)}));
+ el.querySelectorAll("button.dia").forEach(b=>b.onclick=()=>abrirDia(b.dataset.d))}
+async function abrirDia(d){const n="resultados_"+d+".csv",nom="Lista "+d;
+ if(LISTA.carteras[nom]){LISTA.activa=nom;guardarLista();pintar();pintarLista();$("lmsg").textContent="Abierta «"+nom+"».";return}
  try{const rows=parseCSV(await getTxt("datos/historico/"+n)).filter(r=>r.ticker&&+r.precio>0);
   if(!rows.length){$("lmsg").textContent="Ese día no tiene acciones.";return}
   LISTA.carteras[nom]=rows.map(r=>({t:r.ticker,p:+r.precio,f:d,n:cantFija(+r.precio),s:r.sector||""}));
   LISTA.activa=nom;guardarLista();pintar();pintarLista();$("lmsg").textContent="Cartera «"+nom+"» creada con "+rows.length+" acciones al precio de ese día."}
- catch(e){$("lmsg").textContent="No pude abrir ese día."}};
+ catch(e){$("lmsg").textContent="No pude abrir ese día."}}
 $("mf").value=hoyISO();
 $("madd").onclick=()=>{const t=$("mt").value.trim().toUpperCase().replace(".","-"),p=+$("mp").value,fe=$("mf").value||hoyISO(),n=+$("mn").value||cantFija(p);
  if(!t||!(p>0)){$("lmsg").textContent="Escribe el ticker y el precio de compra.";return}
@@ -331,7 +346,7 @@ async function actualizarWeb(){
     cargarTexto(await getTxt("datos/resultados.csv"),"Precios al cierre del "+(META.fecha_precios||META.fecha||"último día"));
     try{const d=parseCSV(await getTxt("datos/precios_hoy.csv"));PRECIOS={};SECT={};d.forEach(r=>{if(r.ticker&&r.cierre!=="")PRECIOS[r.ticker]=+r.cierre;if(r.ticker&&r.sector)SECT[r.ticker]=r.sector})}catch(e){}
     try{REF=parseCSV(await getTxt("datos/referencia.csv")).filter(r=>r.fecha)}catch(e){REF=[]}
-    try{HIST=JSON.parse(await getTxt("datos/historico/indice.json"))}catch(e){HIST=[]}pintarHist();
+    try{HIST=JSON.parse(await getTxt("datos/historico/indice.json"))}catch(e){HIST=[]}pintarArbol();
     const ps=META.fuentes_precios&&META.fuentes_precios[0],fs=META.fuentes_fundamentales&&META.fuentes_fundamentales[0];
     for(const [arch,k] of [[ps,"p"],[fs,"f"]]){if(!arch)continue;try{const d=parseCSV(await getTxt("datos/"+arch));if(k==="p")fuPrec=d;else fuFund=d}catch(e){}}
     try{pintarFuentes()}catch(e){}pintar();pintarLista();$("wmsg").textContent=""}
