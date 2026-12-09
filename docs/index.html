@@ -302,8 +302,8 @@ async function actualizarWeb(){
   try{META=JSON.parse(await getTxt("datos/meta.json"));
     const g=META.generado_utc?new Date(META.generado_utc):null;
     $("wgen").textContent=g&&!isNaN(g)?g.toLocaleString("es-ES",{dateStyle:"medium",timeStyle:"short"}):"desconocida";$("wgen").className="tag ok";
-    FECHA_DATOS=META.fecha||null;
-    cargarTexto(await getTxt("datos/resultados.csv"),"Resultados del "+(META.fecha||"último día"));
+    FECHA_DATOS=META.fecha_precios||META.fecha||null;
+    cargarTexto(await getTxt("datos/resultados.csv"),"Precios al cierre del "+(META.fecha_precios||META.fecha||"último día"));
     try{const d=parseCSV(await getTxt("datos/precios_hoy.csv"));PRECIOS={};d.forEach(r=>{if(r.ticker&&r.cierre!=="")PRECIOS[r.ticker]=+r.cierre})}catch(e){}
     try{REF=parseCSV(await getTxt("datos/referencia.csv")).filter(r=>r.fecha)}catch(e){REF=[]}
     const ps=META.fuentes_precios&&META.fuentes_precios[0],fs=META.fuentes_fundamentales&&META.fuentes_fundamentales[0];
