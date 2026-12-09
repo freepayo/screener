@@ -13,6 +13,14 @@ if res:
     fecha = res[-1].stem.replace("resultados_", "")
     shutil.copy(res[-1], DEST / "resultados.csv")
 
+# 1b) histórico: una copia por día (no se borra nada) + índice con los días disponibles
+HIST = DEST / "historico"
+HIST.mkdir(parents=True, exist_ok=True)
+for r in res:
+    shutil.copy(r, HIST / r.name)
+dias = sorted(f.name for f in HIST.glob("resultados_*.csv") if re.fullmatch(r"resultados_\d{4}-\d{2}-\d{2}\.csv", f.name))
+(HIST / "indice.json").write_text(json.dumps(dias, indent=1), encoding="utf-8")
+
 # 2) comparación de fuentes (si existe)
 def ultimo(patron):
     fs = sorted(Path(".").glob(patron))
