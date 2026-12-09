@@ -101,12 +101,13 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--acc)}
 <div class="card">
 <div class="row"><label class="note">Cartera: <select id="lc"></select></label>
 <input type="text" id="lnom" placeholder="Nombre de otra cartera" size="22"><button class="b" id="lnueva">Crear</button>
+<button class="b" id="lconservar" title="Las carteras de un día se borran solas al cerrar la página; esta se la queda">Conservar esta cartera</button>
 <button class="b" id="lborrar">Borrar esta cartera</button></div>
 <div class="row"><label class="note">Importe fijo por acción ($): <input type="number" id="imp" min="0" step="any" value="100" style="width:90px"></label><button class="b" id="igualar">Igualar toda la cartera a este importe</button></div>
 <div class="note">Con un importe fijo, cada acción nueva que guardes con el + se compra por esa cantidad (por ejemplo 0,74 acciones de una que cuesta 135 $), así todas pesan lo mismo. Pon 0 para volver a 1 acción entera.</div>
 <div class="row"><span class="note">Añadir a mano:</span>
 <input type="text" id="mt" placeholder="Ticker" size="7"><input type="number" id="mp" placeholder="Precio" step="0.01" min="0" style="width:90px"><input type="date" id="mf"><input type="number" id="mn" placeholder="Acciones (vacío = importe fijo)" min="0" step="any" style="width:150px"><button class="b" id="madd">Añadir</button></div>
-<div class="note" style="margin-top:8px"><b>Candidatos de cada día</b> (el robot los guarda solo cada noche; pulsa un día para abrirlo como cartera):</div>
+<div class="note" style="margin-top:8px"><b>Candidatos de cada día</b> (el robot los guarda solo cada noche). Pulsa un día para verlo. Las carteras de los días se borran solas al cerrar la página, pero el día sigue aquí para volver a abrirlo. Si quieres quedarte una, pulsa «Conservar esta cartera»:</div>
 <div id="harbol" style="margin:6px 0 10px"></div>
 <div class="row"><button class="b" id="lexp">Guardar copia (CSV)</button>
 <label class="note" id="ldrop" style="border:1px dashed var(--line);border-radius:8px;padding:8px 12px">Arrastra aquí una copia (.csv) o <input type="file" id="limp" accept=".csv"></label></div>
@@ -247,6 +248,10 @@ tabs.forEach((t,i)=>$(t).onclick=()=>{tabs.forEach((x,j)=>{$(x).setAttribute("ar
 // ---- mi lista ----
 let LISTA={carteras:{"Mi cartera":[]},activa:"Mi cartera"},PRECIOS={},SECT={},FECHA_DATOS=null,REF=[],AVISO_BORRAR=false;
 try{const g=JSON.parse(localStorage.getItem("miListas")||"null");if(g&&g.carteras&&Object.keys(g.carteras).length)LISTA=g}catch(e){}
+try{let cambio=false;for(const n of Object.keys(LISTA.carteras)){if(/^Lista \d{4}-\d{2}-\d{2}$/.test(n)){delete LISTA.carteras[n];cambio=true}}
+ if(!Object.keys(LISTA.carteras).length)LISTA.carteras={"Mi cartera":[]};
+ if(!LISTA.carteras[LISTA.activa])LISTA.activa=Object.keys(LISTA.carteras)[0];
+ if(cambio)localStorage.setItem("miListas",JSON.stringify(LISTA))}catch(e){}
 function guardarLista(){try{localStorage.setItem("miListas",JSON.stringify(LISTA))}catch(e){$("lmsg").textContent="Este navegador no deja guardar datos: usa «Guardar copia»."}}
 const hoyISO=()=>new Date().toISOString().slice(0,10);
 const act=()=>LISTA.carteras[LISTA.activa]||(LISTA.carteras[LISTA.activa]=[]);
@@ -287,6 +292,9 @@ function pintarLista(){
  el.querySelectorAll("input.nn").forEach(inp=>inp.onchange=()=>{const v=+inp.value;if(v>=0&&!isNaN(v)){act()[+inp.dataset.i].n=v;guardarLista();pintarLista()}})}
 $("lc").onchange=()=>{LISTA.activa=$("lc").value;AVISO_BORRAR=false;guardarLista();pintar();pintarLista()};
 $("lnueva").onclick=()=>{const n=$("lnom").value.trim();if(!n)return;if(!LISTA.carteras[n])LISTA.carteras[n]=[];LISTA.activa=n;$("lnom").value="";guardarLista();pintar();pintarLista()};
+$("lconservar").onclick=()=>{const n=LISTA.activa;if(!esDia(n)){$("lmsg").textContent="Esta cartera ya es tuya y se queda guardada.";return}
+ let nu="Conservada "+n.slice(6),k=2;while(LISTA.carteras[nu])nu="Conservada "+n.slice(6)+" ("+(k++)+")";
+ LISTA.carteras[nu]=LISTA.carteras[n];delete LISTA.carteras[n];LISTA.activa=nu;guardarLista();pintar();pintarLista();$("lmsg").textContent="Hecho: «"+nu+"» se queda guardada."};
 $("lborrar").onclick=()=>{if(!AVISO_BORRAR){AVISO_BORRAR=true;pintarLista();return}AVISO_BORRAR=false;delete LISTA.carteras[LISTA.activa];const k=Object.keys(LISTA.carteras);if(!k.length)LISTA.carteras["Mi cartera"]=[];LISTA.activa=Object.keys(LISTA.carteras)[0];guardarLista();pintar();pintarLista()};
 try{const iv=localStorage.getItem("importeFijo");if(iv!==null)$("imp").value=iv}catch(e){}
 $("imp").onchange=()=>{try{localStorage.setItem("importeFijo",$("imp").value)}catch(e){}};
