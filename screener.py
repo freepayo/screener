@@ -441,7 +441,7 @@ def extraer(nombre, row, fund, cfg):
             "crecimiento_ingresos": lambda: f("rev_growth"),
             "crecimiento_fcf": lambda: f("fcf_growth"),
             "mejora_margen_operativo": lambda: f("margin_trend"),
-            "deuda_capital": lambda: f("debt_to_equity"),
+            "deuda_capital": lambda: CERO if (_ok(f("debt_to_equity")) and f("debt_to_equity") < 0) else f("debt_to_equity"),  # patrimonio negativo: 0 puntos, no la nota máxima
             "ratio_liquidez": lambda: f("current_ratio"),
             "volatilidad": lambda: g("vol_anual"),
             "caida_maxima": lambda: g("max_dd"),
@@ -462,7 +462,7 @@ def extraer(nombre, row, fund, cfg):
         sys.exit(f"El subcriterio '{nombre}' del archivo de configuración no existe en el programa.")
     except Exception:
         return None
-    return v if _ok(v) else None
+    return v if (isinstance(v, str) and v == CERO) or _ok(v) else None
 
 
 def puntuar(nombre, valor, spec, umbrales):
