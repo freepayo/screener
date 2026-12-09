@@ -1,0 +1,78 @@
+name: Actualizar datos y web
+
+on:
+  schedule:
+    - cron: "30 22 * * 1-5"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["docs/**", ".github/workflows/**"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: actualizar
+  cancel-in-progress: false
+
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      SEC_EMAIL: ${{ secrets.SEC_EMAIL }}
+      STOOQ_APIKEY: ${{ secrets.STOOQ_APIKEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Pasar el screener
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: python screener.py
+
+      - name: Comparar fuentes de datos
+        if: github.event_name != 'push' && env.SEC_EMAIL != ''
+        run: |
+          ultimo=$(ls resultados_*.csv | sort | tail -n 1)
+          python comparar_fuentes.py --email "$SEC_EMAIL" --resultados "$ultimo" --top 30 || true
+
+      - name: Preparar datos de la web
+        run: python exportar_web.py
+
+      - name: Guardar datos en el repositorio
+        run: |
+          git config user.name "actualizador"
+          git config user.email "actions@users.noreply.github.com"
+          for f in registro_senales.csv cache_fundamentales.json avisos_enviados.json docs/datos; do
+            [ -e "$f" ] && git add -A "$f"
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "Datos del $(date -u +%F)"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+  publicar:
+    needs: construir
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - id: despliegue
+        uses: actions/deploy-pages@v4
