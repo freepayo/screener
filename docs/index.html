@@ -106,6 +106,7 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--acc)}
 <div class="note">Con un importe fijo, cada acción nueva que guardes con el + se compra por esa cantidad (por ejemplo 0,74 acciones de una que cuesta 135 $), así todas pesan lo mismo. Pon 0 para volver a 1 acción entera.</div>
 <div class="row"><span class="note">Añadir a mano:</span>
 <input type="text" id="mt" placeholder="Ticker" size="7"><input type="number" id="mp" placeholder="Precio" step="0.01" min="0" style="width:90px"><input type="date" id="mf"><input type="number" id="mn" placeholder="Acciones (vacío = importe fijo)" min="0" step="any" style="width:150px"><button class="b" id="madd">Añadir</button></div>
+<div class="row"><label class="note">Listas de días anteriores: <select id="hsel"></select></label><button class="b" id="hcargar">Crear cartera con ese día</button></div>
 <div class="row"><button class="b" id="lexp">Guardar copia (CSV)</button>
 <label class="note" id="ldrop" style="border:1px dashed var(--line);border-radius:8px;padding:8px 12px">Arrastra aquí una copia (.csv) o <input type="file" id="limp" accept=".csv"></label></div>
 <div class="note" id="lmsg">Las acciones se añaden con el botón + de la pestaña Candidatas. Se guardan con el precio de ese día en este navegador (no en un servidor). Guarda una copia de vez en cuando por si borras los datos del navegador.</div>
@@ -290,6 +291,16 @@ try{const iv=localStorage.getItem("importeFijo");if(iv!==null)$("imp").value=iv}
 $("imp").onchange=()=>{try{localStorage.setItem("importeFijo",$("imp").value)}catch(e){}};
 $("igualar").onclick=()=>{const v=importe();if(!v){$("lmsg").textContent="Escribe primero un importe mayor que 0.";return}
  const L=act();if(!L.length)return;L.forEach(x=>{x.n=+(v/x.p).toFixed(6)});guardarLista();pintarLista();$("lmsg").textContent="Hecho: cada acción de «"+LISTA.activa+"» vale ahora "+f1(v,0)+" $ al precio al que la guardaste."};
+let HIST=[];
+function pintarHist(){const el=$("hsel");el.innerHTML=HIST.length?HIST.slice().reverse().map(n=>{const d=n.replace("resultados_","").replace(".csv","");return`<option value="${esc(n)}">${esc(d)}</option>`}).join(""):"<option value=''>(aún no hay días guardados)</option>"}
+$("hcargar").onclick=async()=>{const n=$("hsel").value;if(!n){$("lmsg").textContent="Todavía no hay días guardados.";return}
+ const d=n.replace("resultados_","").replace(".csv",""),nom="Lista "+d;
+ if(LISTA.carteras[nom]){LISTA.activa=nom;guardarLista();pintar();pintarLista();$("lmsg").textContent="Ya tenías «"+nom+"»; la he abierto.";return}
+ try{const rows=parseCSV(await getTxt("datos/historico/"+n)).filter(r=>r.ticker&&+r.precio>0);
+  if(!rows.length){$("lmsg").textContent="Ese día no tiene acciones.";return}
+  LISTA.carteras[nom]=rows.map(r=>({t:r.ticker,p:+r.precio,f:d,n:cantFija(+r.precio),s:r.sector||""}));
+  LISTA.activa=nom;guardarLista();pintar();pintarLista();$("lmsg").textContent="Cartera «"+nom+"» creada con "+rows.length+" acciones al precio de ese día."}
+ catch(e){$("lmsg").textContent="No pude abrir ese día."}};
 $("mf").value=hoyISO();
 $("madd").onclick=()=>{const t=$("mt").value.trim().toUpperCase().replace(".","-"),p=+$("mp").value,fe=$("mf").value||hoyISO(),n=+$("mn").value||cantFija(p);
  if(!t||!(p>0)){$("lmsg").textContent="Escribe el ticker y el precio de compra.";return}
@@ -320,6 +331,7 @@ async function actualizarWeb(){
     cargarTexto(await getTxt("datos/resultados.csv"),"Precios al cierre del "+(META.fecha_precios||META.fecha||"último día"));
     try{const d=parseCSV(await getTxt("datos/precios_hoy.csv"));PRECIOS={};SECT={};d.forEach(r=>{if(r.ticker&&r.cierre!=="")PRECIOS[r.ticker]=+r.cierre;if(r.ticker&&r.sector)SECT[r.ticker]=r.sector})}catch(e){}
     try{REF=parseCSV(await getTxt("datos/referencia.csv")).filter(r=>r.fecha)}catch(e){REF=[]}
+    try{HIST=JSON.parse(await getTxt("datos/historico/indice.json"))}catch(e){HIST=[]}pintarHist();
     const ps=META.fuentes_precios&&META.fuentes_precios[0],fs=META.fuentes_fundamentales&&META.fuentes_fundamentales[0];
     for(const [arch,k] of [[ps,"p"],[fs,"f"]]){if(!arch)continue;try{const d=parseCSV(await getTxt("datos/"+arch));if(k==="p")fuPrec=d;else fuFund=d}catch(e){}}
     try{pintarFuentes()}catch(e){}pintar();pintarLista();$("wmsg").textContent=""}
