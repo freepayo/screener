@@ -1,0 +1,117 @@
+# Configuración del screener para el S&P 500 (v0.4)
+# Todos los números son PUNTOS DE PARTIDA: ajústalos con los datos de tu registro de señales.
+
+mercado: sp500
+version_reglas: "v0.4"     # cámbiala cuando modifiques criterios o pesos: se anota en el registro de señales
+historico: 2y              # histórico de precios a descargar
+cache_fundamentales_dias: 3        # reutiliza los datos descargados durante estos días (0 = no usar memoria)
+pausa_entre_descargas: 0.3         # segundos de pausa entre acciones al pedir datos a Yahoo (evita bloqueos)
+
+# Avisos
+umbral_aviso: 92           # % de match a partir del cual se avisa de una nueva candidata
+umbral_salida: 85          # posición de tu cartera por debajo de este %: aviso de revisión
+umbral_salida_critico: 80  # por debajo de este %: segundo aviso, más urgente
+repetir_aviso_dias: 5      # mismo aviso de la misma acción como mucho una vez cada 5 días
+porcentaje_para_avisos: repartido   # cuál de los dos % se compara con los umbrales: repartido | estricto
+max_por_sector: 5          # como máximo 5 acciones del mismo sector en la tabla y en los avisos (null = sin límite)
+umbral_registro: 70        # las candidatas con este % o más se anotan en registro_senales.csv (con notas graduales los % son más bajos que antes)
+dias_entre_registros: 30   # no volver a anotar la misma acción antes de estos días
+candidatos_fundamentales: 80   # cuántas acciones pasan a la fase 2 (datos fundamentales, más lenta)
+
+# Filtros obligatorios: si no se cumplen, la acción se descarta
+obligatorios:
+  precio_min: 10
+  volumen_diario_usd_min: 20000000   # volumen medio de 60 sesiones, en dólares
+  market_cap_min: null               # opcional: capitalización mínima en dólares (p. ej. 10000000000 = 10.000 millones)
+  fcf_positivo: true                 # flujo de caja libre > 0 (si hay dato)
+  deuda_capital_max: 150             # debtToEquity de yfinance, en % (150 = 1,5 veces)
+  consistencia_min: null             # opcional: exigir como filtro duro (p. ej. 0.5 = al menos la mitad de las ventanas)
+  vol_anual_max: null                # opcional: tope duro de volatilidad anualizada (p. ej. 0.50)
+  proyeccion:                        # si sigue creciendo a su media diaria reciente...
+    ventana_dias: 126                # ...medida en las últimas ~6 meses de sesiones
+    horizonte_dias: 126              # ...en ~6 meses (126 sesiones) alcanzaría al menos:
+    beneficio_min: 0.075             # MÍNIMO ABSOLUTO: 7,5 % (por debajo se descarta)
+    beneficio_max: 0.25              # TOPE: se descarta lo que proyecte más de un 25 % (ya subió demasiado). null = sin tope
+
+# Ventanas móviles de 6 meses para medir la constancia (ene-jun, feb-jul, mar-ago...)
+ventanas:
+  ventana_dias: 126        # 6 meses de sesiones
+  paso_dias: 21            # una ventana nueva cada mes; 1 = todas las combinaciones diarias
+  rentabilidad_min: 0.08   # una ventana "cuenta" si sube más de un 8 %
+
+# Ajuste por sector: puntos que se RESTAN a los dos porcentajes (preferencia tuya de riesgo, no un dato).
+# Para quitarlo, pon 0 o borra la línea. Ejemplo: Financials: 5  (los bancos parten con 5 puntos menos)
+ajuste_sector:
+  Financials: 5
+
+# Criterios que no tienen sentido en ciertos sectores (Yahoo no da esos datos para bancos y aseguradoras,
+# porque la deuda, la liquidez o el flujo de caja de un banco no se interpretan como los de otras empresas).
+# Se tratan como "no aplica": ni suman ni restan. El ajuste de arriba compensa la menor información.
+no_aplica_por_sector:
+  Financials: [deuda_capital, ratio_liquidez, roic, crecimiento_fcf, rentabilidad_caja_libre, ev_ebitda,
+               payout_caja_libre, mejora_margen_operativo]
+
+# Empresas que no reparten dividendo: no_aplica = esos criterios no cuentan (ni suman ni restan)
+#                                     cero       = puntúan 0 (restan frente a las que sí reparten)
+dividendos_sin_pago: no_aplica
+
+# ---------------------------------------------------------------------------------------------
+# CRITERIOS: 7 bloques, cada uno dividido en subcriterios con su peso (suman 100).
+# Cada dato recibe una nota de 0 a 10 y se multiplica por el peso. Tres formas de definir la escala:
+#   min / max      : con el valor "min" saca 0 y con el valor "max" saca 10, linealmente entre medias.
+#                    Si min es mayor que max, es mejor cuanto MÁS BAJO (volatilidad, deuda, precio...).
+#   percentil      : [p0, p10]: el valor del percentil p0 del S&P 500 saca 0 y el del percentil p10 saca 10.
+#                    (solo para datos calculados con precios, que existen para todo el índice)
+#   puntos         : lista [valor, nota] para formas que no son rectas (p. ej. un rango ideal).
+# Por encima del máximo o por debajo del mínimo la nota no pasa de 10 ni baja de 0.
+# ---------------------------------------------------------------------------------------------
+criterios:
+  fuerza_subida:                                  # 24 puntos
+    mom_12_1:                {peso: 6, percentil: [40, 95]}        # subida de 12 meses sin contar el último
+    vs_spy_6m:               {peso: 4, percentil: [40, 95]}        # subida a 6 meses menos la del S&P 500
+    vs_sector_6m:            {peso: 3, percentil: [40, 95]}        # subida a 6 meses menos la mediana de su sector
+    precio_sobre_media50:    {peso: 2, min: -0.03, max: 0.05}      # precio frente a su media de 50 días
+    media50_sobre_media200:  {peso: 2, min: 0.0, max: 0.08}        # media de 50 días frente a la de 200
+    cercania_maximo_52s:     {peso: 3, min: 0.75, max: 1.0}        # precio / máximo de 52 semanas
+    beneficio_proyectado:    {peso: 4, puntos: [[0.075, 0], [0.10, 10], [0.12, 10], [0.20, 5], [0.35, 0]]}  # tu banda 10-12 %
+  constancia:                                     # 14 puntos
+    ventanas_8pct:           {peso: 5, min: 0.30, max: 0.80}       # % de ventanas de 6 meses que suben más de un 8 %
+    ventanas_baten_spy:      {peso: 4, min: 0.30, max: 0.80}       # % de ventanas que baten al S&P 500
+    ventanas_positivas:      {peso: 2, min: 0.50, max: 0.95}       # % de ventanas con subida
+    suavidad_dias_al_alza:   {peso: 3, min: 0.48, max: 0.58}       # % de días que cierra al alza (subida gradual)
+  beneficios:                                     # 14 puntos
+    revisiones_netas:        {peso: 5, min: 0.0, max: 0.6}         # (revisiones al alza - a la baja) / total, 30 días
+    crecimiento_eps_esperado: {peso: 3, min: 0.0, max: 0.25}       # crecimiento esperado del beneficio por acción (este año)
+    crecimiento_eps_proximo_ano: {peso: 2, min: 0.0, max: 0.20}    # ídem el año próximo
+    sorpresas_resultados:    {peso: 2, min: 0.0, max: 0.08}        # media de sorpresa positiva en los últimos trimestres
+    dias_hasta_resultados:   {peso: 2, min: 3, max: 14}            # lejos de la próxima presentación de resultados
+  calidad:                                        # 15 puntos
+    roe:                     {peso: 3, min: 0.05, max: 0.25}       # rentabilidad sobre fondos propios
+    roic:                    {peso: 3, min: 0.05, max: 0.20}       # rentabilidad sobre el capital invertido
+    crecimiento_ingresos:    {peso: 2, min: 0.0, max: 0.15}
+    crecimiento_fcf:         {peso: 2, min: 0.0, max: 0.20}        # crecimiento de la caja libre (último año)
+    mejora_margen_operativo: {peso: 1, min: -0.03, max: 0.03}      # variación del margen operativo en los últimos años
+    deuda_capital:           {peso: 2, min: 150, max: 30}          # deuda/capital (en %): mejor cuanto más baja
+    ratio_liquidez:          {peso: 2, min: 0.8, max: 2.0}
+  estabilidad:                                    # 13 puntos
+    volatilidad:             {peso: 4, min: 0.50, max: 0.15}       # volatilidad anualizada (mejor baja)
+    caida_maxima:            {peso: 3, min: 0.35, max: 0.08}       # caída máxima en 6 meses (mejor baja)
+    rentabilidad_por_riesgo: {peso: 2, min: 0.0, max: 2.0}         # tipo Sharpe
+    sortino:                 {peso: 2, min: 0.0, max: 3.0}         # como el anterior, solo penaliza las caídas
+    beta:                    {peso: 2, min: 1.6, max: 0.7}         # sensibilidad al S&P 500 (mejor baja)
+  precio_razonable:                               # 10 puntos
+    per_esperado:            {peso: 3, min: 45, max: 15}           # (mejor bajo; con pérdidas saca 0)
+    peg:                     {peso: 2, min: 3.0, max: 1.0}
+    ev_ebitda:               {peso: 2, min: 25, max: 8}
+    rentabilidad_caja_libre: {peso: 3, min: 0.0, max: 0.05}        # caja libre / capitalización
+  dividendos:                                     # 10 puntos
+    rentabilidad_dividendo:  {peso: 2, min: 0.0, max: 0.04}        # dividendo anual / precio
+    payout_beneficios:       {peso: 2, puntos: [[0.0, 4], [0.2, 8], [0.35, 10], [0.6, 10], [0.85, 4], [1.1, 0]]}  # dividendos / beneficio neto
+    payout_caja_libre:       {peso: 2, puntos: [[0.0, 5], [0.2, 9], [0.3, 10], [0.6, 10], [0.9, 3], [1.2, 0]]}    # dividendos / caja libre
+    evolucion_acciones:      {peso: 2, min: 0.03, max: -0.03}      # variación del nº de acciones (recompras < 0 = bien)
+    rentabilidad_accionista_total: {peso: 2, min: -0.02, max: 0.04}  # (dividendos + recompras - emisiones) / capitalización
+
+# Indicador de contexto (no bloquea nada, solo se muestra en el informe)
+regimen_mercado:
+  referencia: SPY
+  media_dias: 200

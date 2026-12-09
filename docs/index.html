@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<style>:root{color-scheme:light}html{padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}body{margin:0;font:14px system-ui,sans-serif}[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Panel Screener</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--fg:#1d2420;--mut:#66706a;--line:#e1ded5;--acc:#1f6f54;--acc2:#e8f2ed;--bad:#b3402f;--warn:#a9740f;--bar:#cfd8d2;--spy:#2c5aa0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a17;--card:#1c2420;--fg:#e8ece9;--mut:#93a09a;--line:#2f3a35;--acc:#5cc29b;--acc2:#1e3329;--bad:#e8806e;--warn:#e0b04f;--bar:#35433c;--spy:#7aa6e6;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141a17;--card:#1c2420;--fg:#e8ece9;--mut:#93a09a;--line:#2f3a35;--acc:#5cc29b;--acc2:#1e3329;--bad:#e8806e;--warn:#e0b04f;--bar:#35433c;--spy:#7aa6e6;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.45 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font:600 22px/1.2 "Space Grotesk",Inter,system-ui,sans-serif;margin:0 0 4px}
+h2{font:600 15px "Space Grotesk",Inter,sans-serif;margin:0 0 8px}
+.sub{color:var(--mut);margin:0 0 14px}
+.tabs{display:flex;gap:6px;margin:14px 0;flex-wrap:wrap}
+.tabs button{background:transparent;border:1px solid var(--line);color:var(--fg);padding:7px 14px;border-radius:999px;font:inherit;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kpi b{display:block;font:600 22px "Space Grotesk",Inter,sans-serif;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--mut);font-size:12px}
+.pos{color:var(--acc)}.neg{color:var(--bad)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 22px}
+label.sl{display:block;font-size:13px}
+label.sl .v{float:right;font-variant-numeric:tabular-nums;color:var(--mut)}
+input[type=range]{width:100%;accent-color:var(--acc)}
+select,input[type=search],input[type=file]{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;max-width:100%}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px}
+button.b{font:inherit;background:var(--acc2);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px 10px;cursor:pointer}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child,th.l,td.l{text-align:left}
+th{color:var(--mut);font-weight:500;font-size:12px;cursor:pointer;user-select:none;position:sticky;top:0;background:var(--card)}
+tr.cl{cursor:pointer}tr.cl:hover td{background:var(--acc2)}
+tr.alert td:first-child{box-shadow:inset 3px 0 var(--acc)}
+.dim{opacity:.45}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
+.tag.ok{background:var(--acc2);color:var(--acc);border-color:var(--acc)}
+.bars .r{display:grid;grid-template-columns:120px 1fr 52px;gap:8px;align-items:center;margin:4px 0}
+.bars .t{height:10px;background:var(--bar);border-radius:5px;overflow:hidden}
+.bars .t i{display:block;height:100%;background:var(--acc)}
+.note{font-size:12px;color:var(--mut)}
+.disc{border-left:3px solid var(--warn);padding:6px 10px;color:var(--mut);font-size:12px;margin:12px 0}
+.ch{position:relative;padding:8px 0 4px 0}
+.ch .r{display:grid;grid-template-columns:56px 1fr 62px;gap:8px;align-items:center;height:22px}
+.ch .tr{position:relative;height:100%}
+.ch .zero{position:absolute;top:0;bottom:0;width:1px;background:var(--mut)}
+.ch .bar{position:absolute;top:4px;height:14px;border-radius:2px}
+.ch .ref{position:absolute;top:-4px;bottom:-4px;width:2px}
+.leg{display:flex;gap:14px;font-size:12px;color:var(--mut);flex-wrap:wrap;margin-top:6px}
+.leg i{display:inline-block;width:10px;height:10px;margin-right:4px;vertical-align:-1px}
+details{margin-top:8px}summary{cursor:pointer;color:var(--acc)}
+.det{margin-top:6px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px}
+@media(max-width:560px){.bars .r{grid-template-columns:90px 1fr 46px}}
+</style>
+</head><body>
+<div class="wrap">
+<h1>Panel Screener</h1>
+<p class="sub">Cómo van tus acciones y cuáles propone el programa ahora. Se actualiza solo cada tarde de lunes a viernes.</p>
+<div class="card" id="webbar"><div class="row"><b>Última actualización:</b> <span id="wgen" class="tag">sin conectar</span>
+<button class="b" id="wact">Actualizar</button> <span id="wmsg" class="note"></span></div></div>
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" id="t1">Candidatas</button>
+<button role="tab" aria-selected="false" id="t2">Mi lista y comparación</button>
+<button role="tab" aria-selected="false" id="t4">Fuentes de datos</button>
+<button role="tab" aria-selected="false" id="t3">Cómo se usa</button>
+</div>
+
+<section id="p1">
+<div class="card">
+<div class="row"><b>Datos:</b> <span id="fuente" class="tag">sin datos todavía</span>
+<label class="note">Cargar tu <code>resultados_AAAA-MM-DD.csv</code>: <input type="file" id="fres" accept=".csv"></label>
+</div>
+<div class="row"><label class="note">Datos de fuentes (opcional): <code>fuentes_precios_….csv</code> y <code>fuentes_fundamentales_….csv</code>, los dos a la vez: <input type="file" id="ffu2" accept=".csv" multiple></label></div>
+<div class="note">El archivo se lee en tu navegador; no se sube a ninguna parte.</div>
+</div>
+<div class="kpis" id="kpis"></div>
+<div class="card">
+<h2>Ajusta las reglas (se recalcula al instante)</h2>
+<div class="grid2" id="sliders"></div>
+<div class="row" style="margin-top:12px">
+<label class="sl" style="min-width:230px">Umbral de aviso <span class="v" id="vU"></span><input type="range" id="umbral" min="50" max="100" step="1" value="92"></label>
+<label class="sl" style="min-width:230px">Máx. por sector (0 = sin límite) <span class="v" id="vL"></span><input type="range" id="lim" min="0" max="10" step="1" value="5"></label>
+<label>% a usar: <select id="modo"><option value="rep">Repartido</option><option value="est">Estricto</option></select></label>
+<button class="b" id="reset">Restablecer pesos</button></div>
+</div>
+<div class="card">
+<div class="row"><input type="search" id="q" placeholder="Buscar ticker…"><select id="sec"></select>
+<label class="note"><input type="checkbox" id="soloLim" checked> ocultar las que superan el límite por sector</label></div>
+<div class="tw"><table id="tabla"></table></div>
+<div class="note">Pulsa una fila para ver el desglose (equivale a <code>--explicar TICKER</code>). Pulsa un encabezado para ordenar.</div>
+<div id="detalle"></div>
+</div>
+</section>
+
+<section id="p2" hidden>
+<div class="card">
+<div class="row"><label class="note">Cartera: <select id="lc"></select></label>
+<input type="text" id="lnom" placeholder="Nombre de otra cartera" size="22"><button class="b" id="lnueva">Crear</button>
+<button class="b" id="lborrar">Borrar esta cartera</button></div>
+<div class="row"><span class="note">Añadir a mano:</span>
+<input type="text" id="mt" placeholder="Ticker" size="7"><input type="number" id="mp" placeholder="Precio" step="0.01" min="0" style="width:90px"><input type="date" id="mf"><input type="number" id="mn" placeholder="Acciones" min="0" step="any" style="width:90px"><button class="b" id="madd">Añadir</button></div>
+<div class="row"><button class="b" id="lexp">Guardar copia (CSV)</button>
+<label class="note" id="ldrop" style="border:1px dashed var(--line);border-radius:8px;padding:8px 12px">Arrastra aquí una copia (.csv) o <input type="file" id="limp" accept=".csv"></label></div>
+<div class="note" id="lmsg">Las acciones se añaden con el botón + de la pestaña Candidatas. Se guardan con el precio de ese día en este navegador (no en un servidor). Guarda una copia de vez en cuando por si borras los datos del navegador.</div>
+</div>
+<div id="lres"></div>
+</section>
+
+<section id="p4" hidden>
+<div class="card">
+<div class="row"><label class="note">Cargar <code>fuentes_precios_….csv</code> y <code>fuentes_fundamentales_….csv</code> (puedes elegir los dos a la vez): <input type="file" id="ffu" accept=".csv" multiple></label></div>
+<div class="note">Los crea <code>comparar_fuentes.py</code> en el codespace. Sirven para ver si Yahoo, Stooq y la SEC dicen lo mismo.</div>
+</div>
+<div id="fu"></div>
+</section>
+
+<section id="p3" hidden>
+<div class="card">
+<h2>Cómo se usa</h2>
+<ol>
+<li>En <b>Candidatas</b> mira las acciones que propone el programa. Mueve los deslizadores para probar otros pesos (solo cambia lo que ves tú).</li>
+<li>Si una te interesa, pulsa el <b>+</b> de su derecha: se guarda en tu lista con el precio de ese día.</li>
+<li>En <b>Mi lista y comparación</b> verás, sin cargar nada, cuánto ha subido o bajado cada una desde que la guardaste y si bate al S&amp;P 500.</li>
+<li>Puedes crear varias carteras, añadir compras antiguas a mano, y guardar una copia (CSV) para llevártela a otro ordenador. Para recuperarla, arrástrala al recuadro.</li>
+<li>Los datos se actualizan solos cada tarde de lunes a viernes. El botón <b>Actualizar</b> los vuelve a pedir.</li>
+</ol>
+<p class="note">Tu lista se guarda solo en este navegador. Si borras los datos del navegador, se pierde: por eso conviene guardar una copia de vez en cuando.</p>
+</div>
+<div class="disc">Esto es un filtro para ordenar ideas, no una recomendación de inversión. Unos días de datos no sirven para juzgar un sistema pensado para 3–9 meses.</div>
+</section>
+</div>
+<script>
+const BLOQUES={fuerza_subida:["Fuerza de subida",24,{mom_12_1:6,vs_spy_6m:4,vs_sector_6m:3,precio_sobre_media50:2,media50_sobre_media200:2,cercania_maximo_52s:3,beneficio_proyectado:4}],
+constancia:["Constancia",14,{ventanas_8pct:5,ventanas_baten_spy:4,ventanas_positivas:2,suavidad_dias_al_alza:3}],
+beneficios:["Beneficios",14,{revisiones_netas:5,crecimiento_eps_esperado:3,crecimiento_eps_proximo_ano:2,sorpresas_resultados:2,dias_hasta_resultados:2}],
+calidad:["Calidad",15,{roe:3,roic:3,crecimiento_ingresos:2,crecimiento_fcf:2,mejora_margen_operativo:1,deuda_capital:2,ratio_liquidez:2}],
+estabilidad:["Estabilidad",13,{volatilidad:4,caida_maxima:3,rentabilidad_por_riesgo:2,sortino:2,beta:2}],
+precio_razonable:["Precio razonable",10,{per_esperado:3,peg:2,ev_ebitda:2,rentabilidad_caja_libre:3}],
+dividendos:["Dividendos",10,{rentabilidad_dividendo:2,payout_beneficios:2,payout_caja_libre:2,evolucion_acciones:2,rentabilidad_accionista_total:2}]};
+const EJEMPLO="";
+function parseCSV(t){const rows=[];let r=[],f="",q=false;t=t.replace(/^﻿/,"");
+for(let i=0;i<t.length;i++){const c=t[i];
+if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+else if(c=='"')q=true;else if(c==","){r.push(f);f=""}
+else if(c=="\n"||c=="\r"){if(c=="\r"&&t[i+1]=="\n")i++;r.push(f);f="";if(r.length>1||r[0]!=="")rows.push(r);r=[]}
+else f+=c}
+if(f!==""||r.length){r.push(f);rows.push(r)}
+const h=rows.shift();return rows.map(x=>{const o={};h.forEach((k,i)=>o[k.trim()]=x[i]===undefined?"":x[i]);return o})}
+// ---- cálculo (misma lógica que screener.py) ----
+function calc(row,mult,modo){let nR=0,dR=0,nE=0,dE=0,sub=[];
+for(const [b,[nom,tot,subs]] of Object.entries(BLOQUES)){const m=mult[b];
+for(const [k,w0] of Object.entries(subs)){const w=w0*m;const raw=(row["nota_"+k]??"").trim();
+let est;if(raw.toUpperCase()==="NA")est="na";else if(raw===""||isNaN(+raw))est="falta";else est="ok";
+const nota=est==="ok"?+raw:null;
+if(est!=="na"){dE+=w;if(est==="ok"){nE+=w*nota/10;nR+=w*nota/10;dR+=w}}
+sub.push({b,k,w,nota,est})}}
+const aj=+row.ajuste_sector||0;
+const rep=dR>0?100*nR/dR-aj:0,est=dE>0?100*nE/dE-aj:0,cob=dE>0?100*dR/dE:0;
+return {rep,est,cob,sub}}
+function bloquesPct(sub){const o={};for(const s of sub){o[s.b]=o[s.b]||{n:0,d:0};if(s.est==="ok"){o[s.b].n+=s.w*s.nota/10;o[s.b].d+=s.w}}
+for(const b in o)o[b]=o[b].d>0?100*o[b].n/o[b].d:null;return o}
+if(typeof module!=="undefined"){module.exports={parseCSV,calc,BLOQUES,EJEMPLO}}
+</script>
+<script>
+if(typeof document!=="undefined"){(function(){
+const $=id=>document.getElementById(id);
+let DATOS=[],mult={},orden={k:"match",d:-1},sel=null;
+const f1=(x,d=1)=>x==null||isNaN(x)?"–":(+x).toFixed(d).replace(".",",");
+const sg=(x,d=1)=>x==null||isNaN(x)?"–":(x>0?"+":"")+f1(x,d);
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function cargarTexto(t,nombre){DATOS=parseCSV(t).filter(r=>r.ticker);
+if(!DATOS.length||!("match_repartido_%" in DATOS[0])){alert_("No parece un resultados_….csv del screener.");return false}
+$("fuente").textContent=nombre;
+const secs=[...new Set(DATOS.map(r=>r.sector))].sort();$("sec").innerHTML='<option value="">Todos los sectores</option>'+secs.map(s=>`<option>${esc(s)}</option>`).join("");
+pintar();return true}
+function alert_(m){$("fuente").textContent=m}
+function resetPesos(){for(const b in BLOQUES)mult[b]=1;pintarSliders();pintar()}
+function pintarSliders(){$("sliders").innerHTML=Object.entries(BLOQUES).map(([b,[n,t]])=>`<label class="sl">${n} <span class="v" id="v_${b}">${f1(t*mult[b],0)} pts</span><input type="range" data-b="${b}" min="0" max="${t*3}" step="1" value="${t*mult[b]}"></label>`).join("");
+$("sliders").querySelectorAll("input").forEach(el=>el.oninput=()=>{const b=el.dataset.b;mult[b]=(+el.value)/BLOQUES[b][1];$("v_"+b).textContent=el.value+" pts";pintar()})}
+function calcular(){const modo=$("modo").value,U=+$("umbral").value,L=+$("lim").value;
+const out=DATOS.map(r=>{const c=calc(r,mult,modo);return {r,c,match:modo==="rep"?c.rep:c.est,ok:String(r.cumple_obligatorios).toLowerCase()!=="false"}});
+const por={};out.filter(o=>o.ok).sort((a,b)=>b.match-a.match).forEach(o=>{const s=o.r.sector;por[s]=(por[s]||0)+1;o.puesto=por[s];o.dentro=L===0||o.puesto<=L});
+out.forEach(o=>{if(!o.puesto){o.puesto=null;o.dentro=false}o.alerta=o.ok&&o.dentro&&o.match>=U});return out}
+function pintar(){const U=+$("umbral").value,L=+$("lim").value;$("vU").textContent=U+" %";$("vL").textContent=L===0?"sin límite":L;
+const out=calcular();const ok=out.filter(o=>o.ok);
+const mx=Math.max(...ok.map(o=>o.match)),al=ok.filter(o=>o.alerta).length;
+const top15=[...ok].sort((a,b)=>b.match-a.match)[Math.min(14,ok.length-1)];
+const nSec=new Set(ok.filter(o=>o.dentro).map(o=>o.r.sector)).size;
+$("kpis").innerHTML=`<div class="kpi"><b>${ok.length}</b><span>pasan los filtros obligatorios</span></div><div class="kpi"><b>${f1(mx)} %</b><span>mejor match actual</span></div><div class="kpi"><b>${top15?f1(top15.match):"–"} %</b><span>match de la nº 15</span></div><div class="kpi"><b class="${al?"pos":""}">${al}</b><span>avisos con umbral ${U} %</span></div><div class="kpi"><b>${nSec}</b><span>sectores representados</span></div>`;
+const FP=fuPrec?Object.fromEntries(fuPrec.map(r=>[r.ticker,r])):null;const fp=(o,k)=>{const r=FP&&FP[o.r.ticker];return r&&r[k]!==""&&r[k]!=null?+r[k]:NaN};
+const q=$("q").value.trim().toUpperCase(),sec=$("sec").value,solo=$("soloLim").checked;
+let v=out.filter(o=>(!q||o.r.ticker.includes(q))&&(!sec||o.r.sector===sec)&&(!solo||o.dentro||!o.ok));
+const gv={ticker:o=>o.r.ticker,sector:o=>o.r.sector,match:o=>o.match,orig:o=>+o.r["match_repartido_%"],cob:o=>o.c.cob,precio:o=>+o.r.precio,c5:o=>+o.r["cambio_5d_%"],c1:o=>+o.r["cambio_1m_%"],proy:o=>+o.r["proyeccion_6m_%"],vol:o=>+o.r["vol_anual_%"],res:o=>+o.r.dias_hasta_resultados,py:o=>fp(o,"precio_yahoo"),ps:o=>fp(o,"precio_stooq"),dp:o=>fp(o,"dif_%")};
+const g=gv[orden.k];v.sort((a,b)=>{const x=g(a),y=g(b);return (x>y?1:x<y?-1:0)*orden.d});
+const cols=[["ticker","Ticker"],["sector","Sector"],["match","Match %"],["orig","Match archivo"],["cob","Cobertura"],["precio","Precio"],...(FP?[["py","Precio Yahoo"],["ps","Precio Stooq"],["dp","Dif. %"]]:[]),["c5","5 días %"],["c1","1 mes %"],["proy","Proy. 6m %"],["vol","Volat. %"],["res","Días a result."]];
+$("tabla").innerHTML="<thead><tr>"+cols.map(([k,n])=>`<th data-k="${k}" class="${k==="sector"?"l":""}">${n}${orden.k===k?(orden.d>0?" ▲":" ▼"):""}</th>`).join("")+"<th></th></tr></thead><tbody>"+
+v.map(o=>{const r=o.r;return `<tr class="cl ${o.alerta?"alert":""} ${o.dentro?"":"dim"}" data-t="${esc(r.ticker)}"><td><b>${esc(r.ticker)}</b>${o.alerta?' <span class="tag ok">aviso</span>':""}${o.dentro?"":' <span class="tag">límite sector</span>'}</td><td class="l">${esc(r.sector)}</td><td><b>${f1(o.match)}</b></td><td>${f1(+r["match_repartido_%"])}</td><td>${f1(o.c.cob,0)}%</td><td>${f1(+r.precio,2)}</td>${FP?`<td>${f1(fp(o,"precio_yahoo"),2)}</td><td>${f1(fp(o,"precio_stooq"),2)}</td><td class="${Math.abs(fp(o,"dif_%"))>0.5?"neg":""}">${isNaN(fp(o,"dif_%"))?"–":sg(fp(o,"dif_%"),2)}</td>`:""}<td class="${+r["cambio_5d_%"]<0?"neg":"pos"}">${sg(+r["cambio_5d_%"])}</td><td class="${+r["cambio_1m_%"]<0?"neg":"pos"}">${sg(+r["cambio_1m_%"])}</td><td>${f1(+r["proyeccion_6m_%"])}</td><td>${f1(+r["vol_anual_%"])}</td><td>${r.dias_hasta_resultados===""?"–":f1(+r.dias_hasta_resultados,0)}</td><td><button class="b mas" data-t="${esc(r.ticker)}" title="Guardar en mi lista con el precio de hoy">${enLista(r.ticker)?"✓":"+"}</button></td></tr>`}).join("")+"</tbody>";
+$("tabla").querySelectorAll("th").forEach(th=>th.onclick=()=>{const k=th.dataset.k;orden=orden.k===k?{k,d:-orden.d}:{k,d:k==="ticker"||k==="sector"?1:-1};pintar()});
+$("tabla").querySelectorAll("tr.cl").forEach(tr=>tr.onclick=()=>{sel=tr.dataset.t;detalle(out)});
+$("tabla").querySelectorAll("button.mas").forEach(b=>b.onclick=e=>{e.stopPropagation();anadirDesde(b.dataset.t)});
+if(sel)detalle(out)}
+function detalle(out){const o=out.find(x=>x.r.ticker===sel);if(!o){$("detalle").innerHTML="";return}
+const bp=bloquesPct(o.c.sub);const r=o.r;
+const perd=o.c.sub.filter(s=>s.est==="ok").map(s=>({...s,p:s.w*(10-s.nota)/10})).sort((a,b)=>b.p-a.p).slice(0,5);
+const falta=o.c.sub.filter(s=>s.est==="falta").map(s=>s.k),na=o.c.sub.filter(s=>s.est==="na").map(s=>s.k);
+let h=`<div class="det"><h2>${esc(r.ticker)} · ${esc(r.sector)} — ${f1(o.match)} % <span class="note">(repartido ${f1(o.c.rep)} · estricto ${f1(o.c.est)} · cobertura ${f1(o.c.cob,0)} %${+r.ajuste_sector?` · ajuste de sector −${r.ajuste_sector}`:""})</span></h2><div class="bars">`;
+for(const [b,[n]] of Object.entries(BLOQUES)){const p=bp[b];h+=`<div class="r"><span>${n}</span><div class="t"><i style="width:${p==null?0:p}%"></i></div><span>${p==null?"–":f1(p,0)+" %"}</span></div>`}
+h+=`</div><p><b>Dónde pierde más puntos:</b> ${perd.map(s=>`${s.k.replace(/_/g," ")} (${f1(s.nota)}/10)`).join(", ")}.</p>`;
+if(falta.length)h+=`<p><b>Datos no encontrados</b> (cuentan 0 en el estricto): ${falta.map(k=>k.replace(/_/g," ")).join(", ")}.</p>`;
+if(na.length)h+=`<p><b>No aplican</b> (ni suman ni restan): ${na.map(k=>k.replace(/_/g," ")).join(", ")}.</p>`;
+if(fuFund){const ff=fuFund.filter(x=>x.ticker===r.ticker);if(ff.length){const fm=x=>x===""||x==null||isNaN(+x)?"–":Math.abs(+x)>=1e6?f1(+x/1e6,0)+" M":f1(+x,3);h+=`<details open><summary>Yahoo contra EDGAR (SEC)</summary><div class="tw"><table><thead><tr><th class="l">Dato</th><th>Yahoo</th><th>EDGAR</th><th class="l">Resultado</th></tr></thead><tbody>`+ff.map(x=>`<tr><td class="l">${esc(x.dato)}</td><td>${fm(x.yahoo)}</td><td>${fm(x.edgar)}</td><td class="l ${x.veredicto==="difiere"?"neg":""}">${esc(x.veredicto)}</td></tr>`).join("")+`</tbody></table></div></details>`}}
+h+=`<details><summary>Todas las notas</summary><div class="tw"><table><thead><tr><th>Criterio</th><th>Bloque</th><th>Peso</th><th>Nota 0–10</th></tr></thead><tbody>`+
+o.c.sub.map(s=>`<tr><td class="l">${s.k.replace(/_/g," ")}</td><td class="l">${BLOQUES[s.b][0]}</td><td>${f1(s.w)}</td><td>${s.est==="ok"?f1(s.nota):s.est==="na"?"no aplica":"no encontrado"}</td></tr>`).join("")+`</tbody></table></div></details></div>`;
+$("detalle").innerHTML=h}
+let fuPrec=null,fuFund=null;
+function pintarFuentes(){const el=$("fu"),num=x=>x===""||x==null||isNaN(+x)?null:+x;
+const fm=x=>x==null?"–":Math.abs(x)>=1e6?f1(x/1e6,0)+" M":f1(x,3);
+if(!fuPrec&&!fuFund){el.innerHTML="";return}let h="";
+if(fuPrec){const mal=fuPrec.filter(r=>r.aviso&&r.aviso.indexOf("DIFIEREN")===0).length;
+h+=`<div class="card"><h2>Precio de cada fuente${mal?` <span class="tag" style="color:var(--bad);border-color:var(--bad)">${mal} con diferencia</span>`:""}</h2><div class="tw"><table><thead><tr><th>Acción</th><th>Precio Yahoo</th><th>Fecha</th><th>Precio Stooq</th><th>Fecha</th><th>Dif. %</th><th class="l">Aviso</th></tr></thead><tbody>`+fuPrec.map(r=>{const d=num(r["dif_%"]);return `<tr><td><b>${esc(r.ticker)}</b></td><td>${f1(num(r.precio_yahoo),2)}</td><td>${esc(r.fecha_yahoo||"–")}</td><td>${f1(num(r.precio_stooq),2)}</td><td>${esc(r.fecha_stooq||"–")}</td><td class="${d!=null&&Math.abs(d)>0.5?"neg":""}">${d==null?"–":sg(d,2)}</td><td class="l">${esc(r.aviso||"")}</td></tr>`}).join("")+`</tbody></table></div><div class="note">Se compara el cierre de Yahoo del mismo día que el último de Stooq. Más de 0,5 % de diferencia se marca para revisar.</div></div>`}
+if(fuFund){const datos=[...new Set(fuFund.map(r=>r.dato))];const cnt=(d,v)=>fuFund.filter(r=>r.dato===d&&r.veredicto===v).length;
+const nY=fuFund.filter(r=>num(r.yahoo)!=null).length,nE=fuFund.filter(r=>num(r.edgar)!=null).length;
+h+=`<div class="kpis"><div class="kpi"><b>${nE} de ${fuFund.length}</b><span>datos que calcula EDGAR (SEC)</span></div><div class="kpi"><b>${nY} de ${fuFund.length}</b><span>datos que da Yahoo</span></div><div class="kpi"><b>${fuFund.filter(r=>r.veredicto==="coincide").length}</b><span>comparaciones que coinciden</span></div><div class="kpi"><b>${fuFund.filter(r=>r.veredicto==="difiere").length}</b><span>comparaciones que difieren</span></div></div>`;
+h+=`<div class="card"><h2>Cuántas acciones coinciden en cada dato</h2><div class="tw"><table><thead><tr><th>Dato</th><th>Coincide</th><th>Parecido</th><th>Difiere</th><th>Solo EDGAR</th><th>Solo Yahoo</th><th>Ninguno</th></tr></thead><tbody>`+datos.map(d=>`<tr><td>${esc(d)}</td><td>${cnt(d,"coincide")}</td><td>${cnt(d,"parecido")}</td><td class="${cnt(d,"difiere")?"neg":""}">${cnt(d,"difiere")}</td><td>${cnt(d,"solo EDGAR")}</td><td>${cnt(d,"solo Yahoo")}</td><td>${cnt(d,"ninguno")}</td></tr>`).join("")+`</tbody></table></div></div>`;
+const dif=fuFund.filter(r=>r.veredicto==="difiere");
+h+=`<div class="card"><h2>Los que difieren (${dif.length})</h2>`+(dif.length?`<div class="tw"><table><thead><tr><th>Acción</th><th class="l">Dato</th><th>Yahoo</th><th>EDGAR</th><th>Diferencia</th></tr></thead><tbody>`+dif.map(r=>`<tr><td><b>${esc(r.ticker)}</b></td><td class="l">${esc(r.dato)}</td><td>${fm(num(r.yahoo))}</td><td>${fm(num(r.edgar))}</td><td>${sg(num(r.diferencia),1)} ${r.unidad_diferencia==="% relativo"?"%":"pp"}</td></tr>`).join("")+`</tbody></table></div><div class="note">Que difiera no siempre es un error: Yahoo suma los alquileres a la deuda y EDGAR no, y los periodos pueden no coincidir. Mira los dos números antes de decidir cuál creer.</div>`:`<p class="note">Ninguno.</p>`)+`</div>`}
+el.innerHTML=h}
+function leerFuentes(files){[...files].forEach(f=>{const fr=new FileReader();fr.onload=()=>{try{const d=parseCSV(String(fr.result));if(!d.length)return;if("precio_yahoo" in d[0])fuPrec=d;else if("veredicto" in d[0])fuFund=d;pintarFuentes();pintar()}catch(x){$("fu").innerHTML='<div class="card">No pude leer el archivo.</div>'}};fr.readAsText(f)})}
+function leer(inp,cb){const f=inp.files[0];if(!f)return;const fr=new FileReader();fr.onload=()=>cb(String(fr.result),f.name);fr.readAsText(f)}
+$("fres").onchange=e=>leer(e.target,(t,n)=>{if(cargarTexto(t,n)){const m=n.match(/(\d{4}-\d{2}-\d{2})/);FECHA_DATOS=m?m[1]:null;PRECIOS={};pintarLista()}});
+["umbral","lim","modo","q","sec","soloLim"].forEach(i=>$(i).oninput=$(i).onchange=pintar);
+$("reset").onclick=resetPesos;
+$("ffu").onchange=e=>leerFuentes(e.target.files);
+$("ffu2").onchange=e=>leerFuentes(e.target.files);
+const tabs=["t1","t2","t4","t3"],pans=["p1","p2","p4","p3"];
+tabs.forEach((t,i)=>$(t).onclick=()=>{tabs.forEach((x,j)=>{$(x).setAttribute("aria-selected",i===j);$(pans[j]).hidden=i!==j});try{localStorage.setItem("panelTab",i)}catch(e){}});
+
+// ---- mi lista ----
+let LISTA={carteras:{"Mi cartera":[]},activa:"Mi cartera"},PRECIOS={},FECHA_DATOS=null,REF=[],AVISO_BORRAR=false;
+try{const g=JSON.parse(localStorage.getItem("miListas")||"null");if(g&&g.carteras&&Object.keys(g.carteras).length)LISTA=g}catch(e){}
+function guardarLista(){try{localStorage.setItem("miListas",JSON.stringify(LISTA))}catch(e){$("lmsg").textContent="Este navegador no deja guardar datos: usa «Guardar copia»."}}
+const hoyISO=()=>new Date().toISOString().slice(0,10);
+const act=()=>LISTA.carteras[LISTA.activa]||(LISTA.carteras[LISTA.activa]=[]);
+function enLista(t){return act().some(x=>x.t===t)}
+function precioActual(t){if(PRECIOS[t]!=null)return PRECIOS[t];const r=DATOS.find(x=>x.ticker===t);return r&&r.precio!==""?+r.precio:null}
+function refEn(fecha,k){let v=null;for(const r of REF){if(r.fecha<=fecha&&r[k]!=="")v=+r[k];else if(r.fecha>fecha)break}return v}
+function refUlt(k){for(let i=REF.length-1;i>=0;i--)if(REF[i][k]!=="")return +REF[i][k];return null}
+function anadirDesde(t){const r=DATOS.find(x=>x.ticker===t);if(!r||r.precio===""||enLista(t))return;
+ act().push({t,p:+r.precio,f:FECHA_DATOS||hoyISO(),n:1,s:r.sector||""});guardarLista();pintar();pintarLista();$("lmsg").textContent=t+" guardada en «"+LISTA.activa+"» a "+f1(+r.precio,2)+" $."}
+function pintarLista(){
+ const sel=$("lc");sel.innerHTML=Object.keys(LISTA.carteras).map(n=>`<option ${n===LISTA.activa?"selected":""}>${esc(n)}</option>`).join("");
+ $("lborrar").textContent=AVISO_BORRAR?"¿Seguro? Pulsa otra vez":"Borrar esta cartera";
+ const L=act(),el=$("lres");
+ if(!L.length){el.innerHTML='<div class="card"><h2>Esta cartera está vacía</h2><p class="note">Ve a Candidatas y pulsa el + de la derecha de cada acción que quieras seguir: se guarda aquí con el precio de ese día. También puedes añadir una compra a mano arriba.</p></div>';return}
+ const sU=refUlt("SPY"),rU=refUlt("RSP");
+ const f=L.map((x,i)=>{const a=precioActual(x.t),v=a==null?null:100*(a/x.p-1),s0=refEn(x.f,"SPY"),r0=refEn(x.f,"RSP");
+  return{i,x,a,v,vs:v!=null&&s0&&sU?v-100*(sU/s0-1):null,vr:v!=null&&r0&&rU?v-100*(rU/r0-1):null,g:a==null?null:x.n*(a-x.p),inv:x.n*x.p}});
+ const ok=f.filter(z=>z.v!=null),cls=x=>x<0?"neg":"pos";
+ let h="";
+ if(ok.length){const m=ok.reduce((q,z)=>q+z.v,0)/ok.length,okS=ok.filter(z=>z.vs!=null),okR=ok.filter(z=>z.vr!=null),gan=ok.reduce((q,z)=>q+z.g,0),inv=ok.reduce((q,z)=>q+z.inv,0);
+  h+=`<div class="kpis"><div class="kpi"><b class="${cls(m)}">${sg(m,2)} %</b><span>media de la lista</span></div>`+
+   (okS.length?`<div class="kpi"><b>${okS.filter(z=>z.vs>0).length} de ${okS.length}</b><span>baten a SPY (S&P 500)</span></div>`:"")+
+   (okR.length?`<div class="kpi"><b>${okR.filter(z=>z.vr>0).length} de ${okR.length}</b><span>baten a RSP (pesos iguales)</span></div>`:"")+
+   `<div class="kpi"><b class="${cls(gan)}">${sg(gan,0)} $</b><span>ganancia sobre ${f1(inv,0)} $ invertidos</span></div></div>`}
+ h+='<div class="card"><div class="tw"><table><thead><tr><th class="l">Acción</th><th>Fecha</th><th>Precio guardado</th><th>Precio actual</th><th>Variación %</th><th>vs SPY (pp)</th><th>vs RSP (pp)</th><th>Acciones</th><th>Ganancia $</th><th></th></tr></thead><tbody>'+
+  f.map(z=>`<tr><td class="l"><b>${esc(z.x.t)}</b></td><td>${esc(z.x.f)}</td><td>${f1(z.x.p,2)}</td><td>${z.a==null?"–":f1(z.a,2)}</td><td class="${z.v==null?"":cls(z.v)}">${z.v==null?"–":sg(z.v,2)}</td><td class="${z.vs==null?"":cls(z.vs)}">${z.vs==null?"–":sg(z.vs,2)}</td><td class="${z.vr==null?"":cls(z.vr)}">${z.vr==null?"–":sg(z.vr,2)}</td><td><input type="number" class="nn" data-i="${z.i}" value="${z.x.n}" min="0" step="any" style="width:70px"></td><td class="${z.g==null?"":cls(z.g)}">${z.g==null?"–":sg(z.g,0)}</td><td><button class="b del" data-i="${z.i}" title="Quitar de la lista">×</button></td></tr>`).join("")+
+  `</tbody></table></div><div class="note">El precio actual es el último cierre que publicó el robot${FECHA_DATOS?" ("+FECHA_DATOS+")":""}. «vs SPY» es tu variación menos la del S&P 500 desde el día en que guardaste la acción.${REF.length?"":" Aún no hay datos de SPY/RSP."}</div></div>`;
+ el.innerHTML=h;
+ el.querySelectorAll("button.del").forEach(b=>b.onclick=()=>{act().splice(+b.dataset.i,1);guardarLista();pintar();pintarLista()});
+ el.querySelectorAll("input.nn").forEach(inp=>inp.onchange=()=>{const v=+inp.value;if(v>=0&&!isNaN(v)){act()[+inp.dataset.i].n=v;guardarLista();pintarLista()}})}
+$("lc").onchange=()=>{LISTA.activa=$("lc").value;AVISO_BORRAR=false;guardarLista();pintar();pintarLista()};
+$("lnueva").onclick=()=>{const n=$("lnom").value.trim();if(!n)return;if(!LISTA.carteras[n])LISTA.carteras[n]=[];LISTA.activa=n;$("lnom").value="";guardarLista();pintar();pintarLista()};
+$("lborrar").onclick=()=>{if(!AVISO_BORRAR){AVISO_BORRAR=true;pintarLista();return}AVISO_BORRAR=false;delete LISTA.carteras[LISTA.activa];const k=Object.keys(LISTA.carteras);if(!k.length)LISTA.carteras["Mi cartera"]=[];LISTA.activa=Object.keys(LISTA.carteras)[0];guardarLista();pintar();pintarLista()};
+$("mf").value=hoyISO();
+$("madd").onclick=()=>{const t=$("mt").value.trim().toUpperCase().replace(".","-"),p=+$("mp").value,fe=$("mf").value||hoyISO(),n=+$("mn").value||1;
+ if(!t||!(p>0)){$("lmsg").textContent="Escribe el ticker y el precio de compra.";return}
+ if(enLista(t)){$("lmsg").textContent=t+" ya está en esta cartera. Quítala con × y vuelve a añadirla.";return}
+ const r=DATOS.find(x=>x.ticker===t);act().push({t,p,f:fe,n,s:r?r.sector:""});guardarLista();$("mt").value="";$("mp").value="";$("mn").value="";pintar();pintarLista();$("lmsg").textContent=t+" añadida."};
+function csvEsc(v){v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+$("lexp").onclick=()=>{const rows=["cartera,ticker,fecha,precio,cantidad"];for(const n in LISTA.carteras)for(const x of LISTA.carteras[n])rows.push([n,x.t,x.f,x.p,x.n].map(csvEsc).join(","));
+ try{const u=URL.createObjectURL(new Blob([rows.join("\n")],{type:"text/csv"})),a=document.createElement("a");a.href=u;a.download="mis_carteras_"+hoyISO()+".csv";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);$("lmsg").textContent="Copia descargada."}
+ catch(e){$("lmsg").textContent="No pude descargar la copia."}};
+function importarLista(t){try{const d=parseCSV(t);let n=0,primera=null;for(const r of d){if(!r.ticker||!(+r.precio>0))continue;const c=(r.cartera||"Importada").trim()||"Importada";const L=LISTA.carteras[c]||(LISTA.carteras[c]=[]);
+ if(L.some(x=>x.t===r.ticker&&x.f===r.fecha))continue;L.push({t:r.ticker.toUpperCase(),p:+r.precio,f:r.fecha||hoyISO(),n:+r.cantidad>0?+r.cantidad:1,s:""});n++;if(!primera)primera=c}
+ if(!n){$("lmsg").textContent="No encontré compras nuevas en ese archivo (¿es una copia de esta página?).";return}
+ LISTA.activa=primera;guardarLista();pintar();pintarLista();$("lmsg").textContent=n+" compras importadas."}catch(e){$("lmsg").textContent="No pude leer el archivo."}}
+$("limp").onchange=e=>{const f=e.target.files[0];if(!f)return;const fr=new FileReader();fr.onload=()=>importarLista(String(fr.result));fr.readAsText(f)};
+const dz=$("ldrop");["dragenter","dragover"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.style.background="var(--line)"}));
+["dragleave","drop"].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.style.background=""}));
+dz.addEventListener("drop",e=>{const f=e.dataTransfer.files[0];if(!f)return;const fr=new FileReader();fr.onload=()=>importarLista(String(fr.result));fr.readAsText(f)});
+
+// ---- carga automatica desde datos/ (GitHub Pages) ----
+let META=null;
+async function getTxt(u){const r=await fetch(u+(u.indexOf("?")<0?"?":"&")+"t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error(u+" "+r.status);return r.text()}
+async function actualizarWeb(){
+  const b=$("wact");b.disabled=true;$("wmsg").textContent="Buscando datos nuevos…";
+  try{META=JSON.parse(await getTxt("datos/meta.json"));
+    const g=META.generado_utc?new Date(META.generado_utc):null;
+    $("wgen").textContent=g&&!isNaN(g)?g.toLocaleString("es-ES",{dateStyle:"medium",timeStyle:"short"}):"desconocida";$("wgen").className="tag ok";
+    FECHA_DATOS=META.fecha||null;
+    cargarTexto(await getTxt("datos/resultados.csv"),"Resultados del "+(META.fecha||"último día"));
+    try{const d=parseCSV(await getTxt("datos/precios_hoy.csv"));PRECIOS={};d.forEach(r=>{if(r.ticker&&r.cierre!=="")PRECIOS[r.ticker]=+r.cierre})}catch(e){}
+    try{REF=parseCSV(await getTxt("datos/referencia.csv")).filter(r=>r.fecha)}catch(e){REF=[]}
+    const ps=META.fuentes_precios&&META.fuentes_precios[0],fs=META.fuentes_fundamentales&&META.fuentes_fundamentales[0];
+    for(const [arch,k] of [[ps,"p"],[fs,"f"]]){if(!arch)continue;try{const d=parseCSV(await getTxt("datos/"+arch));if(k==="p")fuPrec=d;else fuFund=d}catch(e){}}
+    try{pintarFuentes()}catch(e){}pintar();pintarLista();$("wmsg").textContent=""}
+  catch(e){$("wgen").textContent="sin datos publicados";$("wgen").className="tag";$("wmsg").textContent="Todavía no hay datos: ejecuta el robot en la pestaña Actions de GitHub, o carga un resultados_….csv a mano."}
+  b.disabled=false}
+$("wact").onclick=actualizarWeb;
+for(const b in BLOQUES)mult[b]=1;pintarSliders();pintarLista();actualizarWeb();
+try{const s=+localStorage.getItem("panelTab");if(s>0&&s<4)$(tabs[s]).click()}catch(e){}
+})()}
+</script>
+</body></html>
