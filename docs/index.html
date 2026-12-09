@@ -266,7 +266,12 @@ function pintarLista(){
   h+=`<div class="kpis"><div class="kpi"><b class="${cls(m)}">${sg(m,2)} %</b><span>media de la lista</span></div>`+
    (okS.length?`<div class="kpi"><b>${okS.filter(z=>z.vs>0).length} de ${okS.length}</b><span>baten a SPY (S&P 500)</span></div>`:"")+
    (okR.length?`<div class="kpi"><b>${okR.filter(z=>z.vr>0).length} de ${okR.length}</b><span>baten a RSP (pesos iguales)</span></div>`:"")+
-   `<div class="kpi"><b class="${cls(gan)}">${sg(gan,0)} $</b><span>ganancia sobre ${f1(inv,0)} $ invertidos</span></div></div>`}
+   `<div class="kpi"><b class="${cls(gan)}">${sg(gan,0)} $</b><span>ganancia sobre ${f1(inv,0)} $ invertidos</span></div></div>`;
+  const G={};ok.forEach(z=>{let sc=z.x.s;if(!sc){const r=DATOS.find(q=>q.ticker===z.x.t);sc=r&&r.sector?r.sector:"Sin sector"}(G[sc]=G[sc]||[]).push(z.v)});
+  const filas=Object.keys(G).map(k=>({k,n:G[k].length,m:G[k].reduce((a,b)=>a+b,0)/G[k].length})).sort((a,b)=>a.m-b.m);
+  h+='<div class="card"><h2>Por sectores</h2><div class="tw"><table><thead><tr><th class="l">Sector</th><th>Acciones</th><th>Variación media %</th></tr></thead><tbody>'+
+   filas.map(r=>`<tr><td class="l"><b>${esc(r.k)}</b></td><td>${r.n}</td><td class="${cls(r.m)}">${sg(r.m,2)}</td></tr>`).join("")+
+   '</tbody></table></div><div class="note">Ordenado de peor a mejor. «Sin sector» son acciones añadidas a mano que no están en los resultados de hoy.</div></div>'}
  h+='<div class="card"><div class="tw"><table><thead><tr><th class="l">Acción</th><th>Fecha</th><th>Precio guardado</th><th>Precio actual</th><th>Variación %</th><th>vs SPY (pp)</th><th>vs RSP (pp)</th><th>Acciones</th><th>Ganancia $</th><th></th></tr></thead><tbody>'+
   f.map(z=>`<tr><td class="l"><b>${esc(z.x.t)}</b></td><td>${esc(z.x.f)}</td><td>${f1(z.x.p,2)}</td><td>${z.a==null?"–":f1(z.a,2)}</td><td class="${z.v==null?"":cls(z.v)}">${z.v==null?"–":sg(z.v,2)}</td><td class="${z.vs==null?"":cls(z.vs)}">${z.vs==null?"–":sg(z.vs,2)}</td><td class="${z.vr==null?"":cls(z.vr)}">${z.vr==null?"–":sg(z.vr,2)}</td><td><input type="number" class="nn" data-i="${z.i}" value="${z.x.n}" min="0" step="any" style="width:70px"></td><td class="${z.g==null?"":cls(z.g)}">${z.g==null?"–":sg(z.g,0)}</td><td><button class="b del" data-i="${z.i}" title="Quitar de la lista">×</button></td></tr>`).join("")+
   `</tbody></table></div><div class="note">El precio actual es el último cierre que publicó el robot${FECHA_DATOS?" ("+FECHA_DATOS+")":""}. «vs SPY» es tu variación menos la del S&P 500 desde el día en que guardaste la acción.${REF.length?"":" Aún no hay datos de SPY/RSP."}</div></div>`;
