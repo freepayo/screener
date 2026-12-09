@@ -36,7 +36,10 @@ try:
     if len(cierres):
         fecha_precios = cierres.index[-1].strftime("%Y-%m-%d")   # fecha real del último cierre descargado
         ult = cierres.ffill().iloc[-1]
-        pd.DataFrame({"ticker": ult.index, "cierre": ult.round(4).values}).dropna().to_csv(DEST / "precios_hoy.csv", index=False)
+        sec = pd.read_csv(u).set_index("ticker")["sector"] if u.exists() else pd.Series(dtype=str)
+        pp = pd.DataFrame({"ticker": ult.index, "cierre": ult.round(4).values}).dropna()
+        pp["sector"] = pp["ticker"].map(sec).fillna("")
+        pp.to_csv(DEST / "precios_hoy.csv", index=False)
         ref = cierres[["SPY", "RSP"]].copy()
         ref.index = ref.index.strftime("%Y-%m-%d")
         ref.round(4).to_csv(DEST / "referencia.csv", index_label="fecha")
