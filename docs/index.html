@@ -102,8 +102,10 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--acc)}
 <div class="row"><label class="note">Cartera: <select id="lc"></select></label>
 <input type="text" id="lnom" placeholder="Nombre de otra cartera" size="22"><button class="b" id="lnueva">Crear</button>
 <button class="b" id="lborrar">Borrar esta cartera</button></div>
+<div class="row"><label class="note">Importe fijo por acción ($): <input type="number" id="imp" min="0" step="any" value="100" style="width:90px"></label><button class="b" id="igualar">Igualar toda la cartera a este importe</button></div>
+<div class="note">Con un importe fijo, cada acción nueva que guardes con el + se compra por esa cantidad (por ejemplo 0,74 acciones de una que cuesta 135 $), así todas pesan lo mismo. Pon 0 para volver a 1 acción entera.</div>
 <div class="row"><span class="note">Añadir a mano:</span>
-<input type="text" id="mt" placeholder="Ticker" size="7"><input type="number" id="mp" placeholder="Precio" step="0.01" min="0" style="width:90px"><input type="date" id="mf"><input type="number" id="mn" placeholder="Acciones" min="0" step="any" style="width:90px"><button class="b" id="madd">Añadir</button></div>
+<input type="text" id="mt" placeholder="Ticker" size="7"><input type="number" id="mp" placeholder="Precio" step="0.01" min="0" style="width:90px"><input type="date" id="mf"><input type="number" id="mn" placeholder="Acciones (vacío = importe fijo)" min="0" step="any" style="width:150px"><button class="b" id="madd">Añadir</button></div>
 <div class="row"><button class="b" id="lexp">Guardar copia (CSV)</button>
 <label class="note" id="ldrop" style="border:1px dashed var(--line);border-radius:8px;padding:8px 12px">Arrastra aquí una copia (.csv) o <input type="file" id="limp" accept=".csv"></label></div>
 <div class="note" id="lmsg">Las acciones se añaden con el botón + de la pestaña Candidatas. Se guardan con el precio de ese día en este navegador (no en un servidor). Guarda una copia de vez en cuando por si borras los datos del navegador.</div>
@@ -250,8 +252,10 @@ function enLista(t){return act().some(x=>x.t===t)}
 function precioActual(t){if(PRECIOS[t]!=null)return PRECIOS[t];const r=DATOS.find(x=>x.ticker===t);return r&&r.precio!==""?+r.precio:null}
 function refEn(fecha,k){let v=null;for(const r of REF){if(r.fecha<=fecha&&r[k]!=="")v=+r[k];else if(r.fecha>fecha)break}return v}
 function refUlt(k){for(let i=REF.length-1;i>=0;i--)if(REF[i][k]!=="")return +REF[i][k];return null}
+function importe(){const v=+$("imp").value;return v>0?v:0}
+function cantFija(p){const v=importe();return v>0&&p>0?+(v/p).toFixed(6):1}
 function anadirDesde(t){const r=DATOS.find(x=>x.ticker===t);if(!r||r.precio===""||enLista(t))return;
- act().push({t,p:+r.precio,f:FECHA_DATOS||hoyISO(),n:1,s:r.sector||""});guardarLista();pintar();pintarLista();$("lmsg").textContent=t+" guardada en «"+LISTA.activa+"» a "+f1(+r.precio,2)+" $."}
+ act().push({t,p:+r.precio,f:FECHA_DATOS||hoyISO(),n:cantFija(+r.precio),s:r.sector||""});guardarLista();pintar();pintarLista();$("lmsg").textContent=t+" guardada en «"+LISTA.activa+"» a "+f1(+r.precio,2)+" $."}
 function pintarLista(){
  const sel=$("lc");sel.innerHTML=Object.keys(LISTA.carteras).map(n=>`<option ${n===LISTA.activa?"selected":""}>${esc(n)}</option>`).join("");
  $("lborrar").textContent=AVISO_BORRAR?"¿Seguro? Pulsa otra vez":"Borrar esta cartera";
@@ -281,8 +285,12 @@ function pintarLista(){
 $("lc").onchange=()=>{LISTA.activa=$("lc").value;AVISO_BORRAR=false;guardarLista();pintar();pintarLista()};
 $("lnueva").onclick=()=>{const n=$("lnom").value.trim();if(!n)return;if(!LISTA.carteras[n])LISTA.carteras[n]=[];LISTA.activa=n;$("lnom").value="";guardarLista();pintar();pintarLista()};
 $("lborrar").onclick=()=>{if(!AVISO_BORRAR){AVISO_BORRAR=true;pintarLista();return}AVISO_BORRAR=false;delete LISTA.carteras[LISTA.activa];const k=Object.keys(LISTA.carteras);if(!k.length)LISTA.carteras["Mi cartera"]=[];LISTA.activa=Object.keys(LISTA.carteras)[0];guardarLista();pintar();pintarLista()};
+try{const iv=localStorage.getItem("importeFijo");if(iv!==null)$("imp").value=iv}catch(e){}
+$("imp").onchange=()=>{try{localStorage.setItem("importeFijo",$("imp").value)}catch(e){}};
+$("igualar").onclick=()=>{const v=importe();if(!v){$("lmsg").textContent="Escribe primero un importe mayor que 0.";return}
+ const L=act();if(!L.length)return;L.forEach(x=>{x.n=+(v/x.p).toFixed(6)});guardarLista();pintarLista();$("lmsg").textContent="Hecho: cada acción de «"+LISTA.activa+"» vale ahora "+f1(v,0)+" $ al precio al que la guardaste."};
 $("mf").value=hoyISO();
-$("madd").onclick=()=>{const t=$("mt").value.trim().toUpperCase().replace(".","-"),p=+$("mp").value,fe=$("mf").value||hoyISO(),n=+$("mn").value||1;
+$("madd").onclick=()=>{const t=$("mt").value.trim().toUpperCase().replace(".","-"),p=+$("mp").value,fe=$("mf").value||hoyISO(),n=+$("mn").value||cantFija(p);
  if(!t||!(p>0)){$("lmsg").textContent="Escribe el ticker y el precio de compra.";return}
  if(enLista(t)){$("lmsg").textContent=t+" ya está en esta cartera. Quítala con × y vuelve a añadirla.";return}
  const r=DATOS.find(x=>x.ticker===t);act().push({t,p,f:fe,n,s:r?r.sector:""});guardarLista();$("mt").value="";$("mp").value="";$("mn").value="";pintar();pintarLista();$("lmsg").textContent=t+" añadida."};
