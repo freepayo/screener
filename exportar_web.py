@@ -13,14 +13,6 @@ if res:
     fecha = res[-1].stem.replace("resultados_", "")
     shutil.copy(res[-1], DEST / "resultados.csv")
 
-# 1b) histórico: una copia por día (no se borra nada) + índice con los días disponibles
-HIST = DEST / "historico"
-HIST.mkdir(parents=True, exist_ok=True)
-for r in res:
-    shutil.copy(r, HIST / r.name)
-dias = sorted(f.name for f in HIST.glob("resultados_*.csv") if re.fullmatch(r"resultados_\d{4}-\d{2}-\d{2}\.csv", f.name))
-(HIST / "indice.json").write_text(json.dumps(dias, indent=1), encoding="utf-8")
-
 # 2) comparación de fuentes (si existe)
 def ultimo(patron):
     fs = sorted(Path(".").glob(patron))
@@ -54,6 +46,18 @@ try:
         print(f"Precios: {len(ult.dropna())} acciones, {len(ref)} días de SPY/RSP")
 except Exception as e:
     print("Aviso: no pude bajar los precios de hoy:", e)
+
+# 1b) histórico: una copia por día, con el nombre del día del ÚLTIMO CIERRE (no el de hoy)
+# (no se borra nada) + índice con los días disponibles
+HIST = DEST / "historico"
+HIST.mkdir(parents=True, exist_ok=True)
+if res:
+    dia = fecha_precios or fecha
+    shutil.copy(res[-1], HIST / f"resultados_{dia}.csv")
+    if dia != fecha:   # versiones anteriores lo guardaban con la fecha de ejecución: era un nombre equivocado
+        (HIST / f"resultados_{fecha}.csv").unlink(missing_ok=True)
+dias = sorted(f.name for f in HIST.glob("resultados_*.csv") if re.fullmatch(r"resultados_\d{4}-\d{2}-\d{2}\.csv", f.name))
+(HIST / "indice.json").write_text(json.dumps(dias, indent=1), encoding="utf-8")
 
 meta = {
     "generado_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
