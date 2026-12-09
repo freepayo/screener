@@ -24,6 +24,7 @@ def ultimo(patron):
             viejo.unlink()
     return [fs[-1].name]
 
+fecha_precios = None
 # 3) cierres de hoy de todo el S&P 500 + SPY y RSP (1 año), para comparar la lista del usuario
 try:
     import pandas as pd, yfinance as yf
@@ -33,6 +34,7 @@ try:
     cierres = yf.download(todos, period="1y", auto_adjust=False, progress=False, threads=True)["Close"]
     cierres = cierres.dropna(how="all")
     if len(cierres):
+        fecha_precios = cierres.index[-1].strftime("%Y-%m-%d")   # fecha real del último cierre descargado
         ult = cierres.ffill().iloc[-1]
         pd.DataFrame({"ticker": ult.index, "cierre": ult.round(4).values}).dropna().to_csv(DEST / "precios_hoy.csv", index=False)
         ref = cierres[["SPY", "RSP"]].copy()
@@ -45,8 +47,9 @@ except Exception as e:
 meta = {
     "generado_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     "fecha": fecha,
+    "fecha_precios": fecha_precios,
     "fuentes_precios": ultimo("fuentes_precios_*.csv"),
     "fuentes_fundamentales": ultimo("fuentes_fundamentales_*.csv"),
 }
 (DEST / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
-print("Web preparada. Resultados del:", fecha)
+print("Web preparada. Resultados del:", fecha, "| último cierre:", fecha_precios)
