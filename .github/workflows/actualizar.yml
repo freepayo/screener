@@ -2,8 +2,9 @@ name: Actualizar datos y web
 
 on:
   schedule:
-    - cron: "30 22 * * 1-5"
-  workflow_dispatch:
+    - cron: "47 22 * * 1-5"      # lunes a viernes, 22:47 UTC (después del cierre de Wall Street)
+    - cron: "17 3 * * 2-6"       # respaldo: por si GitHub se salta la de la noche (repite con el mismo cierre)
+  workflow_dispatch:              # botón "Run workflow" en la pestaña Actions
   push:
     branches: [main]
     paths: ["docs/**", ".github/workflows/**"]
@@ -35,12 +36,12 @@ jobs:
       - name: Instalar dependencias
         run: pip install -r requirements.txt
 
-      - name: Pasar el screener
+      - name: Pasar el screener (solo en la ejecución diaria o manual)
         if: github.event_name != 'push'
-        continue-on-error: true
+        continue-on-error: true      # si Yahoo falla, se sigue publicando lo último que había
         run: python screener.py
 
-      - name: Comparar fuentes de datos
+      - name: Comparar fuentes de datos (solo si hay SEC_EMAIL)
         if: github.event_name != 'push' && env.SEC_EMAIL != ''
         run: |
           ultimo=$(ls resultados_*.csv | sort | tail -n 1)
