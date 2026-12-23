@@ -39,7 +39,6 @@ APH,79.21,Information Technology
 APO,116.02,Financials
 APP,496.16,Communication Services
 APTV,37.59,Consumer Discretionary
-ARE,39.38,Real Estate
 ARES,131.76,Financials
 ATO,163.48,Utilities
 AVGO,399.79,Information Technology
@@ -281,6 +280,7 @@ LIN,500.5,Materials
 LITE,688.78,Information Technology
 LLY,1314.47,Health Care
 LMT,609.81,Industrials
+LNG,315.28,Energy
 LNT,69.59,Utilities
 LOW,215.68,Consumer Discretionary
 LRCX,191.13,Information Technology
@@ -307,7 +307,6 @@ MLM,547.21,Materials
 MMM,185.23,Industrials
 MNST,43.57,Consumer Staples
 MO,75.8,Consumer Staples
-MOS,21.98,Materials
 MPC,362.5,Energy
 MPWR,1532.54,Information Technology
 MRK,136.08,Health Care
@@ -391,6 +390,7 @@ RJF,152.81,Financials
 RKT,15.79,Financials
 RL,380.39,Consumer Discretionary
 RMD,241.25,Health Care
+ROIV,42.0,Health Care
 ROK,398.02,Industrials
 ROL,37.8,Industrials
 ROP,450.68,Information Technology
