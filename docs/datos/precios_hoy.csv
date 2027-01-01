@@ -1,506 +1,506 @@
 ticker,cierre,sector
-A,183.71,Health Care
-AAPL,339.98,Information Technology
-ABBV,291.99,Health Care
-ABNB,181.71,Consumer Discretionary
-ABT,111.44,Health Care
-ACGL,103.47,Financials
-ACN,231.25,Information Technology
-ADBE,201.79,Information Technology
-ADI,354.56,Information Technology
-ADM,62.02,Consumer Staples
-ADP,321.51,Industrials
-ADSK,216.19,Information Technology
-AEE,107.99,Utilities
-AEP,124.86,Utilities
-AFL,116.71,Financials
-AIG,77.29,Financials
-AIZ,305.8,Financials
-AJG,284.88,Financials
-AKAM,125.32,Information Technology
-ALB,79.56,Materials
-ALGN,143.22,Health Care
-ALL,263.38,Financials
-ALLE,182.42,Industrials
-AMAT,291.13,Information Technology
-AMCR,40.72,Materials
-AMD,473.05,Information Technology
-AME,238.59,Industrials
-AMGN,472.89,Health Care
-AMP,473.82,Financials
-AMT,196.76,Real Estate
-AMZN,271.84,Consumer Discretionary
-ANET,233.24,Information Technology
-AON,325.9,Financials
-AOS,60.77,Industrials
-APA,42.95,Energy
-APD,293.59,Materials
-APH,77.75,Information Technology
-APO,114.14,Financials
-APP,495.14,Communication Services
-APTV,36.66,Consumer Discretionary
-ARES,127.3,Financials
-ATO,164.58,Utilities
-AVGO,393.69,Information Technology
-AVY,175.07,Materials
-AWK,152.05,Utilities
-AXON,433.06,Industrials
-AXP,301.47,Financials
-AZO,3050.76,Consumer Discretionary
-BA,160.59,Industrials
-BAC,46.7,Financials
-BALL,64.78,Materials
-BAX,25.8,Health Care
-BBY,94.11,Consumer Discretionary
-BDX,213.74,Health Care
-BE,210.36,Industrials
-BEN,30.77,Financials
+A,182.35,Health Care
+AAPL,337.33,Information Technology
+ABBV,290.78,Health Care
+ABNB,178.1,Consumer Discretionary
+ABT,110.01,Health Care
+ACGL,103.16,Financials
+ACN,234.04,Information Technology
+ADBE,202.2,Information Technology
+ADI,350.52,Information Technology
+ADM,62.85,Consumer Staples
+ADP,317.76,Industrials
+ADSK,218.45,Information Technology
+AEE,107.31,Utilities
+AEP,123.77,Utilities
+AFL,116.69,Financials
+AIG,76.93,Financials
+AIZ,303.51,Financials
+AJG,282.79,Financials
+AKAM,122.62,Information Technology
+ALB,81.12,Materials
+ALGN,142.63,Health Care
+ALL,262.09,Financials
+ALLE,180.2,Industrials
+AMAT,286.24,Information Technology
+AMCR,40.1,Materials
+AMD,466.37,Information Technology
+AME,235.2,Industrials
+AMGN,470.33,Health Care
+AMP,470.55,Financials
+AMT,195.84,Real Estate
+AMZN,270.02,Consumer Discretionary
+ANET,228.02,Information Technology
+AON,324.77,Financials
+AOS,59.88,Industrials
+APA,42.64,Energy
+APD,289.08,Materials
+APH,76.04,Information Technology
+APO,112.75,Financials
+APP,493.24,Communication Services
+APTV,36.54,Consumer Discretionary
+ARES,126.26,Financials
+ATO,163.6,Utilities
+AVGO,386.85,Information Technology
+AVY,173.28,Materials
+AWK,151.26,Utilities
+AXON,423.08,Industrials
+AXP,298.79,Financials
+AZO,3022.5601,Consumer Discretionary
+BA,158.98,Industrials
+BAC,46.49,Financials
+BALL,64.02,Materials
+BAX,25.48,Health Care
+BBY,93.44,Consumer Discretionary
+BDX,211.2,Health Care
+BE,205.54,Industrials
+BEN,30.27,Financials
 BF-B,26.98,Consumer Staples
-BG,87.88,Consumer Staples
-BIIB,304.38,Health Care
-BKNG,146.78,Consumer Discretionary
-BKR,48.58,Energy
-BLK,1121.9399,Financials
-BMY,56.04,Health Care
-BNY,140.26,Financials
-BR,196.99,Industrials
-BRK-B,591.36,Financials
-BRO,73.23,Financials
-BSX,45.33,Health Care
-BX,113.42,Financials
-BXP,62.58,Real Estate
-C,110.65,Financials
-CAH,282.94,Health Care
-CARR,49.4,Industrials
-CASY,770.8,Consumer Staples
-CAT,574.12,Industrials
-CB,364.23,Financials
-CBOE,382.36,Financials
-CBRE,137.3,Real Estate
-CCI,89.15,Real Estate
-CCL,30.23,Consumer Discretionary
-CDNS,272.15,Information Technology
-CDW,189.61,Information Technology
-CEG,270.99,Utilities
-CF,110.05,Materials
-CFG,55.0,Financials
-CHD,107.33,Consumer Staples
-CHRW,145.42,Industrials
-CHTR,179.2,Communication Services
-CI,264.25,Health Care
-CIEN,261.11,Information Technology
-CINF,180.17,Financials
-CL,94.2,Consumer Staples
-CLX,102.74,Consumer Staples
-CMCSA,27.37,Communication Services
-CME,324.22,Financials
-CMG,37.25,Consumer Discretionary
-CMI,446.26,Industrials
-CMS,69.86,Utilities
-CNC,64.22,Health Care
-CNP,39.98,Utilities
-COF,166.79,Financials
-COHR,244.52,Information Technology
-COIN,93.3,Financials
-COO,58.32,Health Care
-COP,138.39,Energy
-COR,365.75,Health Care
-COST,1053.83,Consumer Staples
-CPAY,465.71,Financials
-CPRT,33.66,Industrials
-CPT,99.28,Real Estate
-CRH,86.26,Materials
-CRL,360.53,Health Care
-CRM,152.95,Information Technology
-CRWD,272.1,Information Technology
-CSCO,137.38,Information Technology
-CSGP,30.96,Real Estate
-CSX,49.62,Industrials
-CTAS,228.95,Industrials
-CTSH,61.02,Information Technology
-CVNA,78.02,Consumer Discretionary
-CVS,79.69,Health Care
-CVX,213.12,Energy
-D,66.26,Utilities
-DAL,84.47,Industrials
-DASH,172.37,Consumer Discretionary
-DD,151.81,Industrials
-DDOG,202.44,Information Technology
-DE,627.68,Industrials
-DECK,73.45,Consumer Discretionary
-DELL,359.36,Information Technology
-DG,141.92,Consumer Staples
-DGX,273.63,Health Care
-DHI,127.09,Consumer Discretionary
-DHR,237.23,Health Care
-DIS,134.86,Communication Services
-DLR,169.92,Real Estate
-DLTR,149.38,Consumer Staples
-DOC,20.55,Real Estate
-DOV,193.88,Industrials
-DOW,26.21,Materials
-DPZ,378.23,Consumer Discretionary
-DRI,248.3,Consumer Discretionary
-DTE,135.0,Utilities
-DUK,127.99,Utilities
-DVA,162.35,Health Care
-DVN,44.03,Energy
-DXCM,82.01,Health Care
-EBAY,95.34,Consumer Discretionary
-ECHO,99.52,Communication Services
-ECL,304.19,Materials
-ED,116.61,Utilities
-EFX,170.14,Industrials
-EG,408.09,Financials
-EIX,64.27,Utilities
-EL,101.13,Consumer Staples
-ELV,392.07,Health Care
-EME,684.75,Industrials
-EMR,162.81,Industrials
-EOG,149.46,Energy
-EQIX,1064.84,Real Estate
-EQT,47.06,Energy
-ERIE,252.87,Financials
-ES,69.13,Utilities
-ESS,275.63,Real Estate
-ETN,331.14,Industrials
-ETR,105.57,Utilities
-EVRG,83.31,Utilities
-EW,104.26,Health Care
-EXC,43.61,Utilities
-EXE,82.53,Energy
-EXPD,203.85,Industrials
-EXPE,229.95,Consumer Discretionary
-EXR,156.72,Real Estate
-F,12.43,Consumer Discretionary
-FANG,174.69,Energy
-FAST,51.85,Industrials
-FCX,50.03,Materials
-FDS,310.84,Financials
-FDX,310.75,Industrials
-FDXF,121.29,Industrials
-FE,45.36,Utilities
-FERG,238.9,Industrials
-FFIV,465.82,Information Technology
-FICO,604.73,Information Technology
-FIS,23.96,Financials
-FISV,48.39,Financials
-FITB,46.4,Financials
-FIX,1174.53,Industrials
-FLEX,85.99,Information Technology
-FOX,66.27,Communication Services
-FOXA,74.18,Communication Services
-FRT,109.41,Real Estate
-FSLR,146.54,Information Technology
-FTNT,214.82,Information Technology
-FTV,64.19,Industrials
-GD,382.86,Industrials
-GDDY,105.48,Information Technology
-GE,351.43,Industrials
-GEHC,79.27,Health Care
-GEN,34.86,Information Technology
-GEV,807.05,Industrials
-GILD,164.59,Health Care
-GIS,30.18,Consumer Staples
-GL,141.13,Financials
-GLW,104.44,Information Technology
-GM,90.63,Consumer Discretionary
-GNRC,238.77,Industrials
-GOOG,278.39,Communication Services
-GOOGL,282.05,Communication Services
-GPC,118.06,Consumer Discretionary
-GPN,87.23,Financials
-GRMN,287.82,Consumer Discretionary
-GS,803.22,Financials
-GWW,1419.45,Industrials
-HAL,31.3,Energy
-HAS,103.9,Consumer Discretionary
-HBAN,13.26,Financials
-HCA,512.19,Health Care
-HD,324.49,Consumer Discretionary
-HIG,128.47,Financials
-HII,323.12,Industrials
-HLT,357.42,Consumer Discretionary
-HON,233.21,Industrials
-HONA,170.19,Industrials
-HOOD,70.28,Financials
-HPE,49.44,Information Technology
-HPQ,32.01,Information Technology
-HRL,18.55,Consumer Staples
-HSIC,84.78,Health Care
-HST,24.17,Real Estate
-HSY,175.74,Consumer Staples
-HUBB,440.29,Industrials
-HUM,442.23,Health Care
-HWM,245.71,Industrials
-IBKR,80.19,Financials
-IBM,285.59,Information Technology
-ICE,180.95,Financials
-IDXX,726.3,Health Care
-IEX,229.13,Industrials
-IFF,78.42,Materials
-ILMN,233.26,Health Care
-INCY,113.21,Health Care
-INTC,56.57,Information Technology
-INTU,275.7,Information Technology
-INVH,27.28,Real Estate
-IP,29.94,Materials
-IQV,274.02,Health Care
-IR,83.69,Industrials
-IRM,114.96,Real Estate
-ISRG,429.76,Health Care
-IT,177.74,Information Technology
-ITW,276.8,Industrials
-IVZ,27.76,Financials
-J,143.87,Industrials
-JBHT,224.18,Industrials
-JBL,293.89,Information Technology
-JCI,141.53,Industrials
-JKHY,154.91,Financials
-JNJ,257.93,Health Care
-JPM,308.22,Financials
-KDP,33.09,Consumer Staples
-KEY,17.87,Financials
-KEYS,299.63,Information Technology
-KHC,23.98,Consumer Staples
-KIM,24.81,Real Estate
-KKR,91.36,Financials
-KLAC,137.29,Information Technology
-KMB,99.76,Consumer Staples
-KMI,34.04,Energy
-KO,94.11,Consumer Staples
-KR,68.09,Consumer Staples
-L,105.68,Financials
-LDOS,142.15,Industrials
-LEN,60.63,Consumer Discretionary
-LH,381.76,Health Care
-LHX,275.91,Industrials
-LII,343.95,Industrials
-LIN,506.27,Materials
-LITE,620.41,Information Technology
-LLY,1339.25,Health Care
-LMT,634.31,Industrials
-LNG,317.86,Energy
-LNT,70.23,Utilities
-LOW,215.55,Consumer Discretionary
-LRCX,175.84,Information Technology
-LULU,97.86,Consumer Discretionary
-LUV,43.76,Industrials
-LVS,35.85,Consumer Discretionary
-LYB,46.95,Materials
-LYV,193.19,Communication Services
-MA,676.52,Financials
-MAA,119.91,Real Estate
-MAR,408.38,Consumer Discretionary
-MAS,76.33,Industrials
-MCD,288.72,Consumer Discretionary
-MCHP,65.9,Information Technology
-MCK,1105.25,Health Care
-MCO,480.68,Financials
-MDLZ,63.17,Consumer Staples
-MDT,92.99,Health Care
-MET,92.15,Financials
-META,705.19,Communication Services
-MGM,32.15,Consumer Discretionary
-MKC,46.67,Consumer Staples
-MLM,558.27,Materials
-MMM,188.44,Industrials
-MNST,43.93,Consumer Staples
-MO,77.26,Consumer Staples
-MPC,376.13,Energy
-MPWR,1405.98,Information Technology
-MRK,137.2,Health Care
-MRNA,259.88,Health Care
-MRSH,213.24,Financials
-MRVL,157.96,Information Technology
-MS,164.37,Financials
-MSCI,652.18,Financials
-MSFT,462.17,Information Technology
-MSI,573.65,Information Technology
-MTB,189.06,Financials
-MTD,1672.9399,Health Care
-MU,698.22,Information Technology
-NCLH,17.97,Consumer Discretionary
-NDAQ,115.62,Financials
-NDSN,322.94,Industrials
-NEE,83.12,Utilities
-NEM,104.77,Materials
-NFLX,62.28,Communication Services
-NI,42.97,Utilities
-NKE,32.47,Consumer Discretionary
-NOC,587.76,Industrials
-NOW,81.02,Information Technology
-NRG,106.74,Utilities
-NSC,331.41,Industrials
-NTAP,206.05,Information Technology
-NTRS,154.67,Financials
-NUE,278.15,Materials
-NVDA,136.67,Information Technology
-NVR,4703.8701,Consumer Discretionary
-NWS,30.01,Communication Services
-NWSA,26.38,Communication Services
-NXPI,266.3,Information Technology
-O,58.91,Real Estate
-ODFL,170.94,Industrials
-OKE,94.9,Energy
-OKTA,254.05,Information Technology
-OMC,91.58,Communication Services
-ON,66.52,Information Technology
-ORCL,113.42,Information Technology
-ORLY,89.78,Consumer Discretionary
-OTIS,69.66,Industrials
-OXY,52.84,Energy
-P,139.17,Information Technology
-PANW,522.92,Information Technology
-PAYX,114.3,Industrials
-PCAR,106.04,Industrials
-PCG,14.62,Utilities
-PEG,74.22,Utilities
-PEP,138.78,Consumer Staples
-PFE,26.55,Health Care
-PFG,97.86,Financials
-PG,173.85,Consumer Staples
-PGR,231.75,Financials
-PH,950.96,Industrials
-PHM,110.52,Consumer Discretionary
-PKG,229.91,Materials
-PLD,129.58,Real Estate
-PLTR,212.92,Information Technology
-PM,184.48,Consumer Staples
-PNC,200.42,Financials
-PNR,64.9,Industrials
-PNW,99.1,Utilities
-PODD,138.88,Health Care
-PPG,115.49,Materials
-PPL,32.9,Utilities
-PRU,111.02,Financials
-PSA,321.7,Real Estate
-PSX,260.14,Energy
+BG,91.16,Consumer Staples
+BIIB,302.69,Health Care
+BKNG,145.33,Consumer Discretionary
+BKR,47.83,Energy
+BLK,1104.59,Financials
+BMY,55.3,Health Care
+BNY,138.68,Financials
+BR,196.21,Industrials
+BRK-B,587.01,Financials
+BRO,72.91,Financials
+BSX,45.9,Health Care
+BX,111.44,Financials
+BXP,60.77,Real Estate
+C,109.7,Financials
+CAH,280.96,Health Care
+CARR,47.41,Industrials
+CASY,766.6,Consumer Staples
+CAT,567.74,Industrials
+CB,363.74,Financials
+CBOE,384.87,Financials
+CBRE,135.7,Real Estate
+CCI,88.85,Real Estate
+CCL,29.02,Consumer Discretionary
+CDNS,268.19,Information Technology
+CDW,186.96,Information Technology
+CEG,267.2,Utilities
+CF,110.03,Materials
+CFG,54.69,Financials
+CHD,107.3,Consumer Staples
+CHRW,150.23,Industrials
+CHTR,177.66,Communication Services
+CI,264.13,Health Care
+CIEN,254.4,Information Technology
+CINF,179.13,Financials
+CL,94.06,Consumer Staples
+CLX,101.58,Consumer Staples
+CMCSA,27.28,Communication Services
+CME,323.8,Financials
+CMG,36.7,Consumer Discretionary
+CMI,443.19,Industrials
+CMS,69.4,Utilities
+CNC,64.34,Health Care
+CNP,39.57,Utilities
+COF,166.28,Financials
+COHR,239.46,Information Technology
+COIN,94.46,Financials
+COO,58.12,Health Care
+COP,139.42,Energy
+COR,363.84,Health Care
+COST,1051.37,Consumer Staples
+CPAY,461.87,Financials
+CPRT,33.93,Industrials
+CPT,97.83,Real Estate
+CRH,85.27,Materials
+CRL,358.59,Health Care
+CRM,152.53,Information Technology
+CRWD,269.57,Information Technology
+CSCO,134.31,Information Technology
+CSGP,30.91,Real Estate
+CSX,49.15,Industrials
+CTAS,225.65,Industrials
+CTSH,61.56,Information Technology
+CVNA,77.39,Consumer Discretionary
+CVS,79.63,Health Care
+CVX,215.87,Energy
+D,65.65,Utilities
+DAL,81.71,Industrials
+DASH,173.28,Consumer Discretionary
+DD,150.28,Industrials
+DDOG,200.73,Information Technology
+DE,615.51,Industrials
+DECK,72.54,Consumer Discretionary
+DELL,357.6,Information Technology
+DG,140.8,Consumer Staples
+DGX,273.58,Health Care
+DHI,124.84,Consumer Discretionary
+DHR,236.33,Health Care
+DIS,133.12,Communication Services
+DLR,167.53,Real Estate
+DLTR,147.44,Consumer Staples
+DOC,20.08,Real Estate
+DOV,191.29,Industrials
+DOW,26.39,Materials
+DPZ,378.11,Consumer Discretionary
+DRI,244.79,Consumer Discretionary
+DTE,134.2,Utilities
+DUK,127.08,Utilities
+DVA,160.98,Health Care
+DVN,44.02,Energy
+DXCM,81.9,Health Care
+EBAY,95.55,Consumer Discretionary
+ECHO,98.9,Communication Services
+ECL,299.56,Materials
+ED,115.8,Utilities
+EFX,169.6,Industrials
+EG,404.83,Financials
+EIX,64.0,Utilities
+EL,100.79,Consumer Staples
+ELV,391.07,Health Care
+EME,672.33,Industrials
+EMR,159.45,Industrials
+EOG,149.2,Energy
+EQIX,1049.22,Real Estate
+EQT,46.98,Energy
+ERIE,251.39,Financials
+ES,68.73,Utilities
+ESS,271.7,Real Estate
+ETN,324.49,Industrials
+ETR,104.55,Utilities
+EVRG,82.57,Utilities
+EW,103.63,Health Care
+EXC,43.17,Utilities
+EXE,82.69,Energy
+EXPD,203.53,Industrials
+EXPE,225.03,Consumer Discretionary
+EXR,154.52,Real Estate
+F,12.39,Consumer Discretionary
+FANG,174.43,Energy
+FAST,50.83,Industrials
+FCX,56.3,Materials
+FDS,310.12,Financials
+FDX,308.42,Industrials
+FDXF,119.76,Industrials
+FE,44.92,Utilities
+FERG,235.18,Industrials
+FFIV,466.28,Information Technology
+FICO,599.32,Information Technology
+FIS,23.98,Financials
+FISV,47.99,Financials
+FITB,45.76,Financials
+FIX,1153.66,Industrials
+FLEX,85.97,Information Technology
+FOX,65.56,Communication Services
+FOXA,73.55,Communication Services
+FRT,107.66,Real Estate
+FSLR,147.05,Information Technology
+FTNT,213.67,Information Technology
+FTV,63.3,Industrials
+GD,380.81,Industrials
+GDDY,106.46,Information Technology
+GE,340.96,Industrials
+GEHC,79.07,Health Care
+GEN,34.59,Information Technology
+GEV,796.68,Industrials
+GILD,163.84,Health Care
+GIS,30.14,Consumer Staples
+GL,140.89,Financials
+GLW,102.44,Information Technology
+GM,90.31,Consumer Discretionary
+GNRC,235.59,Industrials
+GOOG,277.68,Communication Services
+GOOGL,281.25,Communication Services
+GPC,116.59,Consumer Discretionary
+GPN,86.5,Financials
+GRMN,285.51,Consumer Discretionary
+GS,797.02,Financials
+GWW,1394.47,Industrials
+HAL,31.12,Energy
+HAS,105.58,Consumer Discretionary
+HBAN,13.22,Financials
+HCA,508.76,Health Care
+HD,319.86,Consumer Discretionary
+HIG,128.15,Financials
+HII,319.66,Industrials
+HLT,350.32,Consumer Discretionary
+HON,227.27,Industrials
+HONA,166.8,Industrials
+HOOD,69.96,Financials
+HPE,48.69,Information Technology
+HPQ,31.83,Information Technology
+HRL,18.64,Consumer Staples
+HSIC,83.75,Health Care
+HST,23.48,Real Estate
+HSY,176.38,Consumer Staples
+HUBB,428.6,Industrials
+HUM,439.6,Health Care
+HWM,239.44,Industrials
+IBKR,77.57,Financials
+IBM,279.22,Information Technology
+ICE,179.72,Financials
+IDXX,721.82,Health Care
+IEX,225.67,Industrials
+IFF,77.19,Materials
+ILMN,232.52,Health Care
+INCY,112.74,Health Care
+INTC,55.52,Information Technology
+INTU,274.99,Information Technology
+INVH,26.93,Real Estate
+IP,29.14,Materials
+IQV,272.96,Health Care
+IR,82.15,Industrials
+IRM,112.72,Real Estate
+ISRG,430.44,Health Care
+IT,175.83,Information Technology
+ITW,272.77,Industrials
+IVZ,27.18,Financials
+J,142.7,Industrials
+JBHT,223.49,Industrials
+JBL,286.92,Information Technology
+JCI,139.02,Industrials
+JKHY,154.92,Financials
+JNJ,257.09,Health Care
+JPM,305.29,Financials
+KDP,33.01,Consumer Staples
+KEY,17.75,Financials
+KEYS,295.01,Information Technology
+KHC,24.07,Consumer Staples
+KIM,24.43,Real Estate
+KKR,90.0,Financials
+KLAC,134.24,Information Technology
+KMB,99.18,Consumer Staples
+KMI,33.37,Energy
+KO,93.24,Consumer Staples
+KR,68.1,Consumer Staples
+L,105.41,Financials
+LDOS,140.02,Industrials
+LEN,60.54,Consumer Discretionary
+LH,381.2,Health Care
+LHX,273.5,Industrials
+LII,332.64,Industrials
+LIN,499.12,Materials
+LITE,605.44,Information Technology
+LLY,1326.73,Health Care
+LMT,628.87,Industrials
+LNG,311.78,Energy
+LNT,69.65,Utilities
+LOW,212.71,Consumer Discretionary
+LRCX,172.29,Information Technology
+LULU,98.66,Consumer Discretionary
+LUV,42.09,Industrials
+LVS,35.72,Consumer Discretionary
+LYB,47.43,Materials
+LYV,186.73,Communication Services
+MA,663.6,Financials
+MAA,118.41,Real Estate
+MAR,399.81,Consumer Discretionary
+MAS,74.57,Industrials
+MCD,288.55,Consumer Discretionary
+MCHP,65.04,Information Technology
+MCK,1093.0,Health Care
+MCO,474.39,Financials
+MDLZ,62.79,Consumer Staples
+MDT,92.6,Health Care
+MET,91.92,Financials
+META,703.13,Communication Services
+MGM,31.79,Consumer Discretionary
+MKC,46.73,Consumer Staples
+MLM,550.84,Materials
+MMM,185.69,Industrials
+MNST,43.85,Consumer Staples
+MO,76.61,Consumer Staples
+MPC,379.12,Energy
+MPWR,1383.47,Information Technology
+MRK,137.39,Health Care
+MRNA,255.01,Health Care
+MRSH,211.67,Financials
+MRVL,155.54,Information Technology
+MS,163.47,Financials
+MSCI,648.12,Financials
+MSFT,457.31,Information Technology
+MSI,565.59,Information Technology
+MTB,188.63,Financials
+MTD,1660.33,Health Care
+MU,680.03,Information Technology
+NCLH,17.06,Consumer Discretionary
+NDAQ,114.59,Financials
+NDSN,317.18,Industrials
+NEE,82.25,Utilities
+NEM,105.95,Materials
+NFLX,62.34,Communication Services
+NI,42.63,Utilities
+NKE,32.44,Consumer Discretionary
+NOC,586.22,Industrials
+NOW,81.63,Information Technology
+NRG,104.87,Utilities
+NSC,329.32,Industrials
+NTAP,202.35,Information Technology
+NTRS,153.14,Financials
+NUE,273.97,Materials
+NVDA,134.85,Information Technology
+NVR,4663.0098,Consumer Discretionary
+NWS,29.61,Communication Services
+NWSA,26.12,Communication Services
+NXPI,261.78,Information Technology
+O,57.68,Real Estate
+ODFL,168.6,Industrials
+OKE,92.98,Energy
+OKTA,248.97,Information Technology
+OMC,89.82,Communication Services
+ON,65.46,Information Technology
+ORCL,111.04,Information Technology
+ORLY,88.67,Consumer Discretionary
+OTIS,68.74,Industrials
+OXY,53.13,Energy
+P,136.02,Information Technology
+PANW,514.17,Information Technology
+PAYX,113.88,Industrials
+PCAR,105.04,Industrials
+PCG,14.49,Utilities
+PEG,73.6,Utilities
+PEP,139.26,Consumer Staples
+PFE,26.41,Health Care
+PFG,97.36,Financials
+PG,172.63,Consumer Staples
+PGR,230.18,Financials
+PH,930.84,Industrials
+PHM,108.46,Consumer Discretionary
+PKG,225.01,Materials
+PLD,127.84,Real Estate
+PLTR,210.54,Information Technology
+PM,183.75,Consumer Staples
+PNC,199.65,Financials
+PNR,63.99,Industrials
+PNW,98.25,Utilities
+PODD,139.16,Health Care
+PPG,113.74,Materials
+PPL,32.63,Utilities
+PRU,110.32,Financials
+PSA,316.56,Real Estate
+PSX,260.28,Energy
 PTC,197.14,Information Technology
-PWR,669.24,Industrials
-PYPL,55.84,Financials
-Q,107.2,Information Technology
-QCOM,160.38,Information Technology
-RCL,306.89,Consumer Discretionary
-RDDT,107.59,Communication Services
-REG,72.67,Real Estate
-REGN,1038.25,Health Care
-RF,24.14,Financials
-RJF,151.23,Financials
-RKT,14.61,Financials
-RL,372.89,Consumer Discretionary
-RMD,237.79,Health Care
-ROIV,42.63,Health Care
-ROK,398.02,Industrials
-ROL,38.77,Industrials
-ROP,455.86,Information Technology
-ROST,196.21,Consumer Discretionary
-RSG,251.16,Industrials
-RSP,215.38,
-RTX,209.3,Industrials
-RVTY,156.12,Health Care
-SBAC,184.57,Real Estate
-SBUX,107.37,Consumer Discretionary
-SCHW,93.47,Financials
-SHW,337.21,Materials
-SJM,128.19,Consumer Staples
-SKYD,8.13,Communication Services
-SLB,47.07,Energy
-SMCI,26.07,Information Technology
-SN,244.33,Consumer Discretionary
-SNA,348.15,Industrials
-SNDK,85.55,Information Technology
-SNPS,411.41,Information Technology
-SO,93.27,Utilities
-SOLV,88.21,Health Care
-SPG,221.99,Real Estate
-SPGI,469.74,Financials
-SPY,729.61,
-SRE,77.88,Utilities
-STE,248.02,Health Care
-STLD,223.48,Materials
-STT,155.74,Financials
-STX,606.58,Information Technology
-STZ,128.14,Consumer Staples
-SW,38.46,Materials
-SWK,99.36,Industrials
-SWKS,77.56,Information Technology
-SYF,62.08,Financials
-SYK,292.42,Health Care
-SYY,78.4,Consumer Staples
-T,24.21,Communication Services
-TDG,1293.24,Industrials
-TDY,663.58,Information Technology
-TEL,216.72,Information Technology
-TER,217.18,Information Technology
-TFC,42.04,Financials
-TGT,158.41,Consumer Staples
-TJX,139.91,Consumer Discretionary
-TKO,224.36,Communication Services
-TMO,724.79,Health Care
-TMUS,168.08,Communication Services
-TPL,280.57,Energy
-TPR,132.41,Consumer Discretionary
-TRGP,318.68,Energy
-TRMB,57.08,Information Technology
-TROW,92.6,Financials
-TRV,385.44,Financials
-TSCO,36.15,Consumer Discretionary
-TSLA,387.54,Consumer Discretionary
-TSN,63.76,Consumer Staples
-TT,389.77,Industrials
-TTWO,205.78,Communication Services
-TWLO,177.04,Information Technology
-TXN,287.08,Information Technology
-TXT,81.31,Industrials
-TYL,414.52,Information Technology
-UAL,109.94,Industrials
-UBER,58.27,Industrials
-UDR,37.66,Real Estate
-UHS,195.23,Health Care
-ULTA,590.36,Consumer Discretionary
-UNH,349.5,Health Care
-UNP,291.18,Industrials
-UPS,114.45,Industrials
-URI,1120.1,Industrials
-USB,52.61,Financials
-V,443.11,Financials
-VEEV,277.95,Health Care
-VICI,23.55,Real Estate
-VLO,375.14,Energy
-VLTO,117.25,Industrials
-VMC,283.67,Materials
-VMRK,67.02,Real Estate
-VRSK,214.3,Industrials
-VRSN,351.45,Information Technology
-VRT,180.58,Industrials
-VRTX,513.85,Health Care
-VST,142.48,Utilities
-VTR,91.25,Real Estate
-VTRS,19.12,Health Care
-VYLR,65.01,Consumer Staples
-VZ,51.23,Communication Services
-WAB,287.57,Industrials
-WAT,480.07,Health Care
-WDAY,168.55,Information Technology
-WDC,352.82,Information Technology
-WEC,116.59,Utilities
-WELL,261.72,Real Estate
-WFC,78.48,Financials
-WM,240.8,Industrials
-WMB,74.04,Energy
-WMT,123.3,Consumer Staples
-WRB,74.79,Financials
-WSM,173.22,Consumer Discretionary
-WST,377.15,Health Care
-WTW,354.15,Financials
-WY,18.78,Real Estate
-WYNN,79.77,Consumer Discretionary
-XEL,78.84,Utilities
-XOM,161.81,Energy
-XYL,96.18,Industrials
-XYZ,72.49,Financials
-YUM,165.16,Consumer Discretionary
-ZBH,104.54,Health Care
-ZBRA,325.77,Information Technology
-ZTS,82.85,Health Care
+PWR,659.3,Industrials
+PYPL,54.48,Financials
+Q,105.47,Information Technology
+QCOM,158.28,Information Technology
+RCL,297.06,Consumer Discretionary
+RDDT,104.87,Communication Services
+REG,71.9,Real Estate
+REGN,1026.73,Health Care
+RF,24.04,Financials
+RJF,150.01,Financials
+RKT,14.38,Financials
+RL,368.18,Consumer Discretionary
+RMD,237.44,Health Care
+ROIV,42.75,Health Care
+ROK,390.72,Industrials
+ROL,38.3,Industrials
+ROP,452.36,Information Technology
+ROST,195.49,Consumer Discretionary
+RSG,250.05,Industrials
+RSP,213.32,
+RTX,207.66,Industrials
+RVTY,156.31,Health Care
+SBAC,183.42,Real Estate
+SBUX,105.71,Consumer Discretionary
+SCHW,92.25,Financials
+SHW,333.03,Materials
+SJM,128.47,Consumer Staples
+SKYD,8.03,Communication Services
+SLB,46.65,Energy
+SMCI,25.65,Information Technology
+SN,239.71,Consumer Discretionary
+SNA,343.63,Industrials
+SNDK,83.77,Information Technology
+SNPS,405.27,Information Technology
+SO,92.63,Utilities
+SOLV,88.35,Health Care
+SPG,218.4,Real Estate
+SPGI,466.76,Financials
+SPY,723.41,
+SRE,76.54,Utilities
+STE,245.59,Health Care
+STLD,222.26,Materials
+STT,153.56,Financials
+STX,599.93,Information Technology
+STZ,127.32,Consumer Staples
+SW,37.43,Materials
+SWK,96.9,Industrials
+SWKS,76.51,Information Technology
+SYF,61.75,Financials
+SYK,289.61,Health Care
+SYY,77.55,Consumer Staples
+T,24.27,Communication Services
+TDG,1263.37,Industrials
+TDY,653.41,Information Technology
+TEL,211.1,Information Technology
+TER,215.25,Information Technology
+TFC,41.76,Financials
+TGT,156.95,Consumer Staples
+TJX,138.42,Consumer Discretionary
+TKO,220.12,Communication Services
+TMO,720.36,Health Care
+TMUS,168.82,Communication Services
+TPL,275.18,Energy
+TPR,132.15,Consumer Discretionary
+TRGP,311.31,Energy
+TRMB,57.18,Information Technology
+TROW,91.92,Financials
+TRV,383.08,Financials
+TSCO,35.22,Consumer Discretionary
+TSLA,389.99,Consumer Discretionary
+TSN,64.2,Consumer Staples
+TT,380.43,Industrials
+TTWO,204.85,Communication Services
+TWLO,174.38,Information Technology
+TXN,283.62,Information Technology
+TXT,79.66,Industrials
+TYL,415.72,Information Technology
+UAL,105.31,Industrials
+UBER,58.37,Industrials
+UDR,37.31,Real Estate
+UHS,194.96,Health Care
+ULTA,583.54,Consumer Discretionary
+UNH,350.1,Health Care
+UNP,288.77,Industrials
+UPS,114.05,Industrials
+URI,1090.22,Industrials
+USB,51.65,Financials
+V,434.24,Financials
+VEEV,277.59,Health Care
+VICI,23.23,Real Estate
+VLO,378.55,Energy
+VLTO,115.96,Industrials
+VMC,279.77,Materials
+VMRK,66.08,Real Estate
+VRSK,213.49,Industrials
+VRSN,349.98,Information Technology
+VRT,176.13,Industrials
+VRTX,512.51,Health Care
+VST,138.68,Utilities
+VTR,89.39,Real Estate
+VTRS,19.05,Health Care
+VYLR,65.2,Consumer Staples
+VZ,51.16,Communication Services
+WAB,282.17,Industrials
+WAT,477.26,Health Care
+WDAY,167.44,Information Technology
+WDC,346.05,Information Technology
+WEC,116.0,Utilities
+WELL,257.01,Real Estate
+WFC,78.06,Financials
+WM,240.21,Industrials
+WMB,72.65,Energy
+WMT,123.21,Consumer Staples
+WRB,74.6,Financials
+WSM,169.42,Consumer Discretionary
+WST,375.83,Health Care
+WTW,351.32,Financials
+WY,18.63,Real Estate
+WYNN,78.59,Consumer Discretionary
+XEL,78.56,Utilities
+XOM,163.73,Energy
+XYL,95.29,Industrials
+XYZ,71.68,Financials
+YUM,163.78,Consumer Discretionary
+ZBH,103.13,Health Care
+ZBRA,323.3,Information Technology
+ZTS,82.14,Health Care
